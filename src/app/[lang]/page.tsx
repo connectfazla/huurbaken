@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { getDict } from "@/content";
 import { Hero } from "@/components/Hero";
+import { ScrollFx } from "@/components/ScrollFx";
 import { Buy, Close, Faq, Guarantees, Regions, Stats, Steps, Who } from "@/components/Sections";
 import { isLocale } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
@@ -25,6 +26,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Who t={t} />
       <Faq t={t} lang={lang} limit={6} />
       <Close lang={lang} t={t} />
+      {/* last in the page, so its effect runs after this page has hydrated */}
+      <ScrollFx />
     </>
   );
 }

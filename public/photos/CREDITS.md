@@ -12,3 +12,9 @@ All photos are from Unsplash under the Unsplash License (free for commercial use
 | altbau-facade.webp | https://unsplash.com/photos/ornate-old-building-facade-with-many-windows-against-blue-sky-RccZdb0lp6c |
 | doorbell.webp | https://images.unsplash.com/photo-1775678179509-7f2e4ca08cd9 |
 | couple-papers.webp | https://unsplash.com/photos/elderly-couple-reviewing-documents-at-home-hnRs_icKhCI |
+
+Other images:
+
+| File | Source |
+| --- | --- |
+| hero-twilight.webp | Supplied by the site owner for the home hero ("Twilight Modern House") |

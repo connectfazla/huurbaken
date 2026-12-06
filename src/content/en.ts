@@ -25,9 +25,10 @@ const en = {
     home: "Huurbaken home",
   },
   hero: {
+    eyebrow: "Direct buyer in the Netherlands and western Germany",
     h1: "Sell your rented home. Your tenants stay.",
     lead:
-      "Huurbaken buys tenanted houses and apartment buildings straight from the owner. No agent, no empty house needed, no strangers at the door. We take over the rental contracts exactly as they are.",
+      "We buy tenanted homes and apartment buildings directly from the owner. No agent, no viewings, and every rental contract stays as it is.",
     panelLabel: "Bell panel of a rented building",
     ownerRole: "Owner",
     ownerBefore: "J. Vermeulen",
@@ -256,6 +257,14 @@ const en = {
   closeBlock: {
     steps: ["Leave your details", "We call within 2 working days", "Written offer, no obligation"],
     call: "Or call us",
+  },
+  cookie: {
+    label: "Cookie notice",
+    title: "Cookies",
+    body: "We only use what this site needs to work, like remembering this choice. No tracking, no ads.",
+    more: "Privacy statement",
+    accept: "Accept",
+    decline: "Essential only",
   },
   footer: {
     fictional: "Huurbaken is a fictional company. This website was built as a test assignment and uses test data only.",

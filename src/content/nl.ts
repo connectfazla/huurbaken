@@ -27,9 +27,10 @@ const nl: Dict = {
     home: "Huurbaken home",
   },
   hero: {
+    eyebrow: "Directe koper in Nederland en West-Duitsland",
     h1: "Verkoop uw verhuurde woning. Uw huurders blijven.",
     lead:
-      "Huurbaken koopt verhuurde huizen en appartementencomplexen rechtstreeks van de eigenaar. Geen makelaar, geen leeg huis nodig, geen bezichtigingen door vreemden. Wij nemen de huurcontracten over zoals ze zijn.",
+      "Wij kopen verhuurde woningen en complexen rechtstreeks van de eigenaar. Geen makelaar, geen bezichtigingen, en elk huurcontract blijft zoals het is.",
     panelLabel: "Belpaneel van een verhuurd pand",
     ownerRole: "Eigenaar",
     ownerBefore: "J. Vermeulen",
@@ -258,6 +259,14 @@ const nl: Dict = {
   closeBlock: {
     steps: ["U laat uw gegevens achter", "Wij bellen binnen 2 werkdagen", "Schriftelijk bod, vrijblijvend"],
     call: "Of bel ons",
+  },
+  cookie: {
+    label: "Cookiemelding",
+    title: "Cookies",
+    body: "Wij gebruiken alleen wat deze site nodig heeft om te werken, zoals het onthouden van deze keuze. Geen tracking, geen advertenties.",
+    more: "Privacyverklaring",
+    accept: "Accepteren",
+    decline: "Alleen noodzakelijk",
   },
   footer: {
     fictional: "Huurbaken is een fictief bedrijf. Deze website is gemaakt als testopdracht en gebruikt alleen testgegevens.",

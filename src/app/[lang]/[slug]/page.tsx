@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
-import { getDict } from "@/content";
-import { isLocale, keyFromSlug, locales, pages, type PageKey } from "@/lib/i18n";
+import { getDict, type Dict } from "@/content";
+import { isLocale, keyFromSlug, locales, pages, type Locale, type PageKey } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
 import { Buy, Close, Faq, Guarantees, PageHead, Regions, Stats, Steps } from "@/components/Sections";
 import { LeadForm } from "@/components/LeadForm";
+import { ScrollFx } from "@/components/ScrollFx";
 
 // Every slug is prerendered; the page body depends on which one, so no shared App Shell.
 export const instant = false;
@@ -29,7 +30,16 @@ export async function generateMetadata({ params }: PageProps<"/[lang]/[slug]">) 
 export default async function Page({ params }: PageProps<"/[lang]/[slug]">) {
   const { lang, key } = await resolve(params);
   const t = getDict(lang);
+  return (
+    <>
+      <Body lang={lang} pageKey={key} t={t} />
+      {/* last in the page, so its effect runs after this page has hydrated */}
+      <ScrollFx />
+    </>
+  );
+}
 
+function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Dict }) {
   switch (key) {
     case "how":
       return (

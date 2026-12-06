@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { animate, motion } from "motion/react";
 import { href, type Locale } from "@/lib/i18n";
 import { occupancies, parseLead, propertyTypes, type LeadErrors } from "@/lib/lead";
 import type { Dict } from "@/content";
@@ -37,6 +38,8 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
   const [address, setAddress] = useState("");
   const [sentEmail, setSentEmail] = useState("");
   const moved = useRef(false);
+  const prevStep = useRef(0);
+  const formRefSteps = useRef<(HTMLDivElement | null)[]>([]);
 
   // Pick up what the hero form passed (?country=&postcode=&houseNumber=&propertyType=).
   // Runs once after hydration: the query string is not known while prerendering.
@@ -61,7 +64,16 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
 
   // Move focus to the new step's heading, but not on first load.
   useEffect(() => {
-    if (moved.current) headRef.current?.focus();
+    if (!moved.current) return;
+    headRef.current?.focus();
+    // Slide the new step in from the side it comes from (Motion). Skipped for reduced motion.
+    const dir = step > prevStep.current ? 1 : -1;
+    prevStep.current = step;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ease = [0.16, 1, 0.3, 1] as const;
+    const el = formRefSteps.current[step];
+    if (el) animate(el, { opacity: [0, 1], x: [dir * 32, 0] }, { duration: 0.5, ease });
+    if (headRef.current) animate(headRef.current, { opacity: [0, 1], y: [10, 0] }, { duration: 0.45, ease });
   }, [step]);
 
   useEffect(() => {
@@ -144,7 +156,13 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
 
   if (status === "sent") {
     return (
-      <div className="flow-card form-done" role="status">
+      <motion.div
+        className="flow-card form-done"
+        role="status"
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+      >
         <span className="done-icon" aria-hidden="true"><Check size={28} /></span>
         <h2 ref={doneRef} tabIndex={-1}>{o.success.title}</h2>
         <p>{o.success.body}</p>
@@ -160,7 +178,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
           ))}
         </ol>
         <Link href={href(lang, "home")} className="btn btn-dark">{fl.home}</Link>
-      </div>
+      </motion.div>
     );
   }
 
@@ -183,7 +201,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
         <div ref={alertRef} tabIndex={-1} className="form-alert" role="alert" hidden={status !== "failed"}>{o.errors.server}</div>
 
         {/* Step 1: address */}
-        <div className="flow-step" hidden={step !== 0}>
+        <div className="flow-step" hidden={step !== 0} ref={(el) => { formRefSteps.current[0] = el; }}>
           <div className="field">
             <span className="label" id="country-label">{f.country}</span>
             <div className="seg seg-lg" role="radiogroup" aria-labelledby="country-label">
@@ -214,7 +232,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
         </div>
 
         {/* Step 2: property */}
-        <div className="flow-step" hidden={step !== 1}>
+        <div className="flow-step" hidden={step !== 1} ref={(el) => { formRefSteps.current[1] = el; }}>
           <div className="field">
             <span className="label" id="type-label">{f.propertyType}</span>
             <div className="tiles" role="radiogroup" aria-labelledby="type-label" {...err("propertyType")}>
@@ -236,7 +254,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
         </div>
 
         {/* Step 3: rental */}
-        <div className="flow-step" hidden={step !== 2}>
+        <div className="flow-step" hidden={step !== 2} ref={(el) => { formRefSteps.current[2] = el; }}>
           <div className="field">
             <span className="label" id="occ-label">{f.occupancy}</span>
             <div className="rows" role="radiogroup" aria-labelledby="occ-label" {...err("occupancy")}>
@@ -257,7 +275,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
         </div>
 
         {/* Step 4: contact */}
-        <div className="flow-step" hidden={step !== 3}>
+        <div className="flow-step" hidden={step !== 3} ref={(el) => { formRefSteps.current[3] = el; }}>
           <label className="field">
             <span className="label">{f.name}</span>
             <input name="name" autoComplete="name" maxLength={120} {...err("name")} />
@@ -297,7 +315,13 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
       </form>
 
       {step > 0 && (
-        <aside className="flow-summary" aria-label={fl.summaryTitle}>
+        <motion.aside
+          className="flow-summary"
+          aria-label={fl.summaryTitle}
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="summary-photo">
             <Image src="/photos/gabled-row.webp" alt="" fill sizes="320px" />
           </div>
@@ -309,7 +333,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
               {fl.ticks.map((x) => <li key={x}><Check size={18} /> {x}</li>)}
             </ul>
           </div>
-        </aside>
+        </motion.aside>
       )}
     </div>
   );

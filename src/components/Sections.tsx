@@ -13,7 +13,7 @@ export function PageHead({ title, intro, photo }: { title: string; intro: string
         <p className="page-intro">{intro}</p>
       </div>
       {photo && (
-        <div className="page-photo">
+        <div className="page-photo" data-parallax>
           <Image src={photo} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
         </div>
       )}
@@ -25,11 +25,11 @@ export function PageHead({ title, intro, photo }: { title: string; intro: string
 export function Stats({ t }: { t: Dict }) {
   return (
     <section className="wrap stats" aria-label={t.stats.note}>
-      <dl>
+      <dl data-reveal-stagger>
         {t.stats.items.map((s) => (
           <div key={s.label}>
             <dt>{s.label}</dt>
-            <dd>{s.value}</dd>
+            <dd data-count>{s.value}</dd>
           </div>
         ))}
       </dl>
@@ -44,13 +44,13 @@ const gIcons = [Users, NoFee, Wrench, Stamp];
 export function Guarantees({ lang, t }: { lang: Locale; t: Dict }) {
   return (
     <section className="wrap guarantees" aria-labelledby="law-title">
-      <div className="g-lead">
+      <div className="g-lead" data-reveal>
         <h2 id="law-title">{t.law.title}</h2>
         <p>{t.law.body}</p>
         <p className="law-refs">{t.law.refs}</p>
         <Link href={href(lang, "offer")} className="btn btn-dark">{t.guarantees.cta} <Arrow size={18} /></Link>
       </div>
-      <ul className="g-rows">
+      <ul className="g-rows" data-reveal-stagger>
         {t.guarantees.items.map((g, i) => {
           const Icon = gIcons[i];
           return (
@@ -73,7 +73,7 @@ export function Guarantees({ lang, t }: { lang: Locale; t: Dict }) {
 export function Steps({ lang, t, heading = true }: { lang: Locale; t: Dict; heading?: boolean }) {
   return (
     <section className="wrap" aria-labelledby={heading ? "steps-title" : undefined} aria-label={heading ? undefined : t.how.title}>
-      <div className="band">
+      <div className="band" data-reveal>
         {heading && (
           <div className="band-head">
             <div>
@@ -83,7 +83,7 @@ export function Steps({ lang, t, heading = true }: { lang: Locale; t: Dict; head
             <Link href={href(lang, "offer")} className="btn btn-light">{t.nav.cta} <Arrow size={18} /></Link>
           </div>
         )}
-        <ol className="step-cards">
+        <ol className="step-cards" data-reveal-stagger>
           {t.how.steps.map((s, i) => (
             <li key={s.title}>
               <span className="step-when">{s.measure}</span>
@@ -113,15 +113,15 @@ export function Buy({ t, heading = true }: { t: Dict; heading?: boolean }) {
   return (
     <section className="wrap buy" aria-labelledby={heading ? "buy-title" : undefined} aria-label={heading ? undefined : b.title}>
       {heading && (
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 id="buy-title">{b.title}</h2>
           <p>{b.intro}</p>
         </div>
       )}
-      <ul className="type-cards">
+      <ul className="type-cards" data-reveal-stagger>
         {b.types.map((p, i) => (
           <li key={p.name}>
-            <div className="type-photo">
+            <div className="type-photo" data-parallax>
               <Image src={typePhotos[i]} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px" />
             </div>
             <h3>{p.name}</h3>
@@ -129,7 +129,7 @@ export function Buy({ t, heading = true }: { t: Dict; heading?: boolean }) {
           </li>
         ))}
       </ul>
-      <div className="condition">
+      <div className="condition" data-reveal>
         <h3>{b.conditionTitle}</h3>
         <p>{b.condition}</p>
       </div>
@@ -142,11 +142,11 @@ export function Regions({ lang, t }: { lang: Locale; t: Dict }) {
   const r = t.regionsBlock;
   return (
     <section className="wrap regions" aria-labelledby="regions-title">
-      <div>
+      <div data-reveal>
         <h2 id="regions-title">{r.title}</h2>
         <p>{r.intro}</p>
       </div>
-      <div className="region-cols">
+      <div className="region-cols" data-reveal-stagger>
         {r.groups.map((g) => (
           <div key={g.name}>
             <h3>{g.name}</h3>
@@ -165,12 +165,12 @@ export function Regions({ lang, t }: { lang: Locale; t: Dict }) {
 export function Who({ t }: { t: Dict }) {
   return (
     <section className="wrap who" aria-labelledby="who-title">
-      <div className="who-photo">
+      <div className="who-photo" data-parallax data-reveal>
         <Image src="/photos/couple-papers.webp" alt="" fill sizes="(max-width: 900px) 100vw, 600px" />
       </div>
       <div>
         <h2 id="who-title">{t.who.title}</h2>
-        <ul className="who-list">
+        <ul className="who-list" data-reveal-stagger>
           {t.who.items.map((w) => (
             <li key={w.title}>
               <Check size={20} />
@@ -191,8 +191,8 @@ export function Faq({ t, limit, lang }: { t: Dict; limit?: number; lang: Locale 
   const items = limit ? t.faq.items.slice(0, limit) : t.faq.items;
   return (
     <section className="wrap faq" aria-labelledby={limit ? "faq-title" : undefined} aria-label={limit ? undefined : t.faq.title}>
-      {limit && <h2 id="faq-title">{t.faqTeaser.title}</h2>}
-      <div className="faq-list">
+      {limit && <h2 id="faq-title" data-reveal>{t.faqTeaser.title}</h2>}
+      <div className="faq-list" data-reveal-stagger>
         {items.map((f) => (
           <details key={f.q} name="faq">
             <summary>
@@ -220,13 +220,13 @@ export function Close({ lang, t }: { lang: Locale; t: Dict }) {
   const phone = t.footer.phone;
   return (
     <section className="wrap" aria-labelledby="close-title">
-      <div className="close">
-        <div className="close-photo">
+      <div className="close" data-reveal>
+        <div className="close-photo" data-parallax>
           <Image src="/photos/canal-row.webp" alt="" fill sizes="(max-width: 900px) 100vw, 600px" />
         </div>
         <div className="close-copy">
           <h2 id="close-title">{t.close.title}</h2>
-          <ol className="close-steps">
+          <ol className="close-steps" data-reveal-stagger>
             {t.closeBlock.steps.map((s, i) => (
               <li key={s}><span aria-hidden="true">{i + 1}</span>{s}</li>
             ))}

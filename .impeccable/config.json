@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-06T08:31:23.892Z",
+        "reason": "user requested: owner asked for gradient text on the hero h1 (2026-12-06); single accent phrase only"
+      }
+    ]
+  }
+}
