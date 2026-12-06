@@ -1,0 +1,316 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
+import { href, type Locale } from "@/lib/i18n";
+import { occupancies, parseLead, propertyTypes, type LeadErrors } from "@/lib/lead";
+import type { Dict } from "@/content";
+import { Arrow, Check, Shield } from "./Icons";
+
+type Status = "idle" | "sending" | "sent" | "failed";
+type Field = keyof LeadErrors;
+
+// One topic per step (Mobbin: Zillow selling funnel), "Step 2 of 4" + segmented bar (Calendly, Fresha),
+// side summary card from step 2 (GetYourGuide, Tripadvisor), success with next steps (Employment Hero).
+// All fields stay mounted (hidden steps use `hidden`), so one FormData holds the whole lead.
+const stepFields: Field[][] = [
+  ["country", "postcode", "houseNumber"],
+  ["propertyType", "units"],
+  ["occupancy"],
+  ["name", "email", "phone", "consent"],
+];
+
+export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
+  const o = t.offer;
+  const f = o.fields;
+  const fl = o.flow;
+  const formRef = useRef<HTMLFormElement>(null);
+  const headRef = useRef<HTMLHeadingElement>(null);
+  const alertRef = useRef<HTMLDivElement>(null);
+  const doneRef = useRef<HTMLHeadingElement>(null);
+  const [step, setStep] = useState(0);
+  const [errors, setErrors] = useState<LeadErrors>({});
+  const [status, setStatus] = useState<Status>("idle");
+  const [country, setCountry] = useState<"NL" | "DE">("NL");
+  const [type, setType] = useState<string>("");
+  const [address, setAddress] = useState("");
+  const [sentEmail, setSentEmail] = useState("");
+  const moved = useRef(false);
+
+  // Pick up what the hero form passed (?country=&postcode=&houseNumber=&propertyType=).
+  // Runs once after hydration: the query string is not known while prerendering.
+  /* eslint-disable react-hooks/set-state-in-effect */
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const form = formRef.current;
+    if (!form || !q.size) return;
+    if (q.get("country") === "DE") setCountry("DE");
+    for (const k of ["postcode", "houseNumber"] as const) {
+      const el = form.elements.namedItem(k) as HTMLInputElement | null;
+      if (el && q.get(k)) el.value = q.get(k)!;
+    }
+    const p = q.get("propertyType");
+    if (p && (propertyTypes as readonly string[]).includes(p)) {
+      setType(p);
+      const el = form.querySelector<HTMLInputElement>(`input[name=propertyType][value="${p}"]`);
+      if (el) el.checked = true;
+    }
+  }, []);
+  /* eslint-enable react-hooks/set-state-in-effect */
+
+  // Move focus to the new step's heading, but not on first load.
+  useEffect(() => {
+    if (moved.current) headRef.current?.focus();
+  }, [step]);
+
+  useEffect(() => {
+    if (status === "sent") doneRef.current?.focus();
+    if (status === "failed") alertRef.current?.focus();
+  }, [status]);
+
+  const data = () => ({ ...Object.fromEntries(new FormData(formRef.current!)), lang }) as Record<string, unknown>;
+
+  function focusFirstError(errs: LeadErrors) {
+    const first = Object.keys(errs)[0];
+    requestAnimationFrame(() =>
+      formRef.current?.querySelector<HTMLElement>(`[name="${first}"]`)?.focus(),
+    );
+  }
+
+  function next() {
+    const d = data();
+    const all = parseLead(d).errors;
+    const errs = Object.fromEntries(
+      Object.entries(all).filter(([k]) => stepFields[step].includes(k as Field)),
+    ) as LeadErrors;
+    setErrors(errs);
+    if (Object.keys(errs).length) return focusFirstError(errs);
+    if (step === 0) {
+      const pc = String(d.postcode).toUpperCase().replace(/^(\d{4})\s*([A-Z]{2})$/, "$1 $2");
+      setAddress(`${pc} ${d.houseNumber}${d.city ? `, ${d.city}` : ""}`);
+    }
+    moved.current = true;
+    setStep(step + 1);
+  }
+
+  function back() {
+    setErrors({});
+    moved.current = true;
+    setStep(step - 1);
+  }
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (step < 3) return next();
+    const d = data();
+    const { errors: errs } = parseLead(d);
+    setErrors(errs);
+    if (Object.keys(errs).length) {
+      // A field from an earlier step can only fail if edited by hand; jump back to it.
+      const s = stepFields.findIndex((fs) => fs.some((k) => k in errs));
+      if (s !== step) setStep(s);
+      return focusFirstError(errs);
+    }
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(d),
+      });
+      if (res.status === 422) {
+        setErrors((await res.json()).errors ?? {});
+        setStatus("idle");
+        return;
+      }
+      if (res.ok) setSentEmail(String(d.email));
+      setStatus(res.ok ? "sent" : "failed");
+    } catch {
+      setStatus("failed");
+    }
+  }
+
+  const msg = (k: Field) => {
+    const e = errors[k];
+    if (!e) return undefined;
+    if (k === "postcode" && e === "invalid") return o.errors.postcode[country];
+    if (k === "consent") return o.errors.consent;
+    return o.errors[e];
+  };
+  const err = (k: Field) => (errors[k] ? { "aria-invalid": true as const, "aria-describedby": `${k}-error` } : {});
+  const errEl = (k: Field) =>
+    errors[k] ? <span id={`${k}-error`} className="field-error">{msg(k)}</span> : null;
+
+  if (status === "sent") {
+    return (
+      <div className="flow-card form-done" role="status">
+        <span className="done-icon" aria-hidden="true"><Check size={28} /></span>
+        <h2 ref={doneRef} tabIndex={-1}>{o.success.title}</h2>
+        <p>{o.success.body}</p>
+        <p className="done-echo">
+          {address}
+          <br />
+          {fl.sentTo} <strong>{sentEmail}</strong>
+        </p>
+        <h3>{fl.nextTitle}</h3>
+        <ol className="done-steps">
+          {fl.nextSteps.map((s, i) => (
+            <li key={s}><span aria-hidden="true">{i + 1}</span>{s}</li>
+          ))}
+        </ol>
+        <Link href={href(lang, "home")} className="btn btn-dark">{fl.home}</Link>
+      </div>
+    );
+  }
+
+  const multi = type === "building" || type === "portfolio";
+
+  return (
+    <div className={`flow${step > 0 ? " has-summary" : ""}`}>
+      <form ref={formRef} className="flow-card" onSubmit={onSubmit} noValidate>
+        <div className="progress">
+          <p className="progress-text">
+            {fl.step} {step + 1} {fl.of} 4 · <strong>{fl.labels[step]}</strong>
+          </p>
+          <ol className="progress-bar" aria-hidden="true">
+            {fl.labels.map((l, i) => <li key={l} className={i <= step ? "on" : undefined} />)}
+          </ol>
+        </div>
+
+        <h2 ref={headRef} tabIndex={-1} className="flow-title">{fl.titles[step]}</h2>
+
+        <div ref={alertRef} tabIndex={-1} className="form-alert" role="alert" hidden={status !== "failed"}>{o.errors.server}</div>
+
+        {/* Step 1: address */}
+        <div className="flow-step" hidden={step !== 0}>
+          <div className="field">
+            <span className="label" id="country-label">{f.country}</span>
+            <div className="seg seg-lg" role="radiogroup" aria-labelledby="country-label">
+              {(["NL", "DE"] as const).map((c) => (
+                <label key={c}>
+                  <input type="radio" name="country" value={c} checked={country === c} onChange={() => setCountry(c)} />
+                  <span>{f.countries[c]}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div className="field-row">
+            <label className="field">
+              <span className="label">{f.postcode}</span>
+              <input name="postcode" autoComplete="postal-code" autoCapitalize="characters" inputMode={country === "DE" ? "numeric" : "text"} maxLength={8} placeholder={f.postcodeHint[country]} {...err("postcode")} />
+              {errEl("postcode")}
+            </label>
+            <label className="field field-s">
+              <span className="label">{f.houseNumber}</span>
+              <input name="houseNumber" maxLength={10} {...err("houseNumber")} />
+              {errEl("houseNumber")}
+            </label>
+          </div>
+          <label className="field">
+            <span className="label">{f.city} <span className="opt">({f.optional})</span></span>
+            <input name="city" autoComplete="address-level2" maxLength={80} />
+          </label>
+        </div>
+
+        {/* Step 2: property */}
+        <div className="flow-step" hidden={step !== 1}>
+          <div className="field">
+            <span className="label" id="type-label">{f.propertyType}</span>
+            <div className="tiles" role="radiogroup" aria-labelledby="type-label" {...err("propertyType")}>
+              {propertyTypes.map((p) => (
+                <label key={p} className="tile">
+                  <input type="radio" name="propertyType" value={p} checked={type === p} onChange={() => setType(p)} />
+                  <span>{f.propertyTypes[p]}</span>
+                </label>
+              ))}
+            </div>
+            {errEl("propertyType")}
+          </div>
+          {/* Units only matter for buildings and portfolios; a house or apartment is 1. */}
+          <label className="field field-s" hidden={!multi}>
+            <span className="label">{f.units}</span>
+            <input name="units" type="number" inputMode="numeric" min={1} max={999} defaultValue={1} key={multi ? "m" : "s"} {...err("units")} />
+            {errEl("units")}
+          </label>
+        </div>
+
+        {/* Step 3: rental */}
+        <div className="flow-step" hidden={step !== 2}>
+          <div className="field">
+            <span className="label" id="occ-label">{f.occupancy}</span>
+            <div className="rows" role="radiogroup" aria-labelledby="occ-label" {...err("occupancy")}>
+              {occupancies.map((p) => (
+                <label key={p} className="row-option">
+                  <input type="radio" name="occupancy" value={p} />
+                  <span>{f.occupancies[p]}</span>
+                </label>
+              ))}
+            </div>
+            {errEl("occupancy")}
+          </div>
+          <label className="field">
+            <span className="label">{f.message} <span className="opt">({f.optional})</span></span>
+            <textarea name="message" rows={3} maxLength={2000} aria-describedby="message-hint" />
+            <span id="message-hint" className="hint">{f.messageHint}</span>
+          </label>
+        </div>
+
+        {/* Step 4: contact */}
+        <div className="flow-step" hidden={step !== 3}>
+          <label className="field">
+            <span className="label">{f.name}</span>
+            <input name="name" autoComplete="name" maxLength={120} {...err("name")} />
+            {errEl("name")}
+          </label>
+          <label className="field">
+            <span className="label">{f.email}</span>
+            <input name="email" type="email" autoComplete="email" maxLength={200} {...err("email")} />
+            {errEl("email")}
+          </label>
+          <label className="field">
+            <span className="label">{f.phone}</span>
+            <input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={country === "DE" ? "+49" : "+31"} {...err("phone")} />
+            {errEl("phone")}
+          </label>
+          {/* Honeypot: hidden from people, bots fill it in. */}
+          <label className="hp" aria-hidden="true">
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+          <label className="check">
+            <input type="checkbox" name="consent" {...err("consent")} />
+            <span>{f.consent} <Link href={href(lang, "privacy")}>{f.consentLink}</Link>.</span>
+          </label>
+          {errEl("consent")}
+        </div>
+
+        <div className="flow-actions">
+          {step > 0 && (
+            <button type="button" className="btn btn-outline" onClick={back}>{fl.back}</button>
+          )}
+          <button type="submit" className="btn btn-accent" disabled={status === "sending"}>
+            {step < 3 ? <>{fl.next} <Arrow size={18} /></> : status === "sending" ? o.sending : t.heroForm.submit}
+          </button>
+        </div>
+        <p className="flow-privacy"><Shield size={16} /> {fl.privacy}</p>
+      </form>
+
+      {step > 0 && (
+        <aside className="flow-summary" aria-label={fl.summaryTitle}>
+          <div className="summary-photo">
+            <Image src="/photos/gabled-row.webp" alt="" fill sizes="320px" />
+          </div>
+          <div className="summary-body">
+            <h2>{fl.summaryTitle}</h2>
+            <p className="summary-address">{address}</p>
+            {type && <p className="summary-type">{f.propertyTypes[type as keyof typeof f.propertyTypes]}</p>}
+            <ul>
+              {fl.ticks.map((x) => <li key={x}><Check size={18} /> {x}</li>)}
+            </ul>
+          </div>
+        </aside>
+      )}
+    </div>
+  );
+}
