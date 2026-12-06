@@ -8,6 +8,9 @@ const base = (size = 20) => ({
 export const Check = ({ size, className }: P) => (
   <svg {...base(size)} className={className}><path d="M5 12.5 10 17l9-10" /></svg>
 );
+export const Minus = ({ size, className }: P) => (
+  <svg {...base(size)} className={className}><path d="M6 12h12" /></svg>
+);
 export const Shield = ({ size, className }: P) => (
   <svg {...base(size)} className={className}><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6l-7-3Z" /><path d="m9 12 2 2 4-4" /></svg>
 );

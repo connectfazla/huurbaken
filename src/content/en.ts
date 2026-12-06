@@ -3,10 +3,10 @@ const en = {
     home: {
       title: "Huurbaken: sell your rented home, tenants stay",
       description:
-        "Huurbaken buys rented homes and apartment buildings directly from their owners in the Netherlands and western Germany. Your tenants keep their home and their contract.",
+        "Huurbaken buys rented homes and apartment buildings directly from their owners in Germany and the Netherlands. Your tenants keep their home and their contract.",
     },
     how: { title: "How it works", description: "From your first message to the notary in five steps. What we need from you and what we take care of." },
-    buy: { title: "What we buy", description: "Rented houses, apartments, whole buildings and small portfolios in the Netherlands and western Germany, in any condition." },
+    buy: { title: "What we buy", description: "Rented houses, apartments, whole buildings and small portfolios in Germany and the Netherlands, in any condition." },
     about: { title: "About Huurbaken", description: "Who we are, where we buy and how we treat the tenants in the homes we take over." },
     faq: { title: "Questions", description: "Answers for owners: tenants, rent, costs, timing, inheritance and what happens to your data." },
     offer: { title: "Get an offer", description: "Leave your details and the address of your rented property. We call you back within two working days." },
@@ -25,7 +25,7 @@ const en = {
     home: "Huurbaken home",
   },
   hero: {
-    eyebrow: "Direct buyer in the Netherlands and western Germany",
+    eyebrow: "Direct buyer in Germany and the Netherlands",
     h1: "Sell your rented home. Your tenants stay.",
     lead:
       "We buy tenanted homes and apartment buildings directly from the owner. No agent, no viewings, and every rental contract stays as it is.",
@@ -55,28 +55,29 @@ const en = {
     refs: "Article 7:226 of the Dutch Civil Code. § 566 of the German Civil Code.",
   },
   how: {
+    eyebrow: "From first message to the notary",
     title: "How it works",
     intro:
       "Five steps from your first message to the notary. You decide the pace. Nothing is binding until you sign the deed.",
     steps: [
-      { title: "You leave your details", body: "The address, the type of property and how it is rented out. Two minutes is enough; you don't need documents yet.", measure: "2 minutes" },
-      { title: "We call you", body: "A buyer from our team calls to hear your situation: why you want to sell, when, and what matters to you about your tenants.", measure: "within 2 working days" },
-      { title: "We look at the papers and the building", body: "Rent roll, rental contracts and recent energy and maintenance documents. We visit once, at a time agreed with your tenants and with written notice.", measure: "1 visit" },
-      { title: "You get a written offer", body: "A fixed price with how we got to it. No conditions about tenants leaving and no surprise deductions later.", measure: "within 10 working days" },
-      { title: "The notary transfers the property", body: "You choose the date. The notary handles the deed and the payment. We write to your tenants ourselves, in their language, so they know who to call.", measure: "date of your choosing" },
+      { label: "Details", title: "You leave your details", body: "The address, the type of property and how it is rented out. Two minutes is enough; you don't need documents yet.", measure: "2 minutes" },
+      { label: "Call", title: "We call you", body: "A buyer from our team calls to hear your situation: why you want to sell, when, and what matters to you about your tenants.", measure: "within 2 working days" },
+      { label: "Visit", title: "We look at the papers and the building", body: "Rent roll, rental contracts and recent energy and maintenance documents. We visit once, at a time agreed with your tenants and with written notice.", measure: "1 visit" },
+      { label: "Offer", title: "You get a written offer", body: "A fixed price with how we got to it. No conditions about tenants leaving and no surprise deductions later.", measure: "within 10 working days" },
+      { label: "Transfer", title: "The notary transfers the property", body: "You choose the date. The notary handles the deed and the payment. We write to your tenants ourselves, in their language, so they know who to call.", measure: "date of your choosing" },
     ],
   },
   buy: {
     title: "What we buy",
     intro:
-      "Rented residential property in the Netherlands and western Germany. Occupied, partly vacant or in need of work: we buy it as it is.",
+      "Rented residential property in Germany and the Netherlands. Occupied, partly vacant or in need of work: we buy it as it is.",
     types: [
       { name: "Single family homes", note: "terraced, semi-detached, detached" },
-      { name: "Apartments", note: "including units in an owners' association (VvE / WEG)" },
+      { name: "Apartments", note: "also in an owners' association (VvE)" },
       { name: "Apartment buildings", note: "from 3 to 60 units" },
       { name: "Mixed buildings", note: "homes above shops or offices" },
       { name: "Small portfolios", note: "several addresses in one sale" },
-      { name: "Inherited property", note: "with sitting tenants, also when heirs disagree on timing" },
+      { name: "Inherited property", note: "also when the heirs disagree" },
     ],
     regionsTitle: "Where we buy",
     regions: [
@@ -115,8 +116,10 @@ const en = {
   },
   about: {
     title: "About Huurbaken",
+    dusseldorf: "Düsseldorf, Germany",
+    utrecht: "Utrecht, Netherlands",
     intro:
-      "Huurbaken buys rented homes and keeps them rented. We are a German company from Düsseldorf with a team that works in Dutch, German and English, on both sides of the border.",
+      "From our home in Düsseldorf, we buy rented homes in Germany and the Netherlands. When we take over a property, the tenants stay and keep their leases.",
     sections: [
       {
         title: "Why the name",
@@ -135,8 +138,8 @@ const en = {
     facts: [
       { label: "Legal name", value: "Huurbaken GmbH (fictional)" },
       { label: "Head office", value: "Düsseldorf, Germany" },
-      { label: "Languages", value: "Dutch, German, English" },
-      { label: "Buys in", value: "Netherlands, North Rhine-Westphalia, Lower Saxony" },
+      { label: "Languages", value: "German, Dutch, English" },
+      { label: "Buys in", value: "Germany (North Rhine-Westphalia and Lower Saxony) and the Netherlands" },
     ],
   },
   offer: {
@@ -165,6 +168,7 @@ const en = {
       name: "Your name",
       email: "Email address",
       phone: "Phone number",
+      phoneHint: "So we can call you about this property, also if you stop halfway.",
       message: "Anything we should know?",
       messageHint: "For example why you want to sell, or when you would like to.",
       consent: "Huurbaken may contact me about this property. I have read the",
@@ -210,7 +214,7 @@ const en = {
     updated: "Last updated 6 December 2026",
     sections: [
       { title: "Who we are", body: "Huurbaken GmbH, Düsseldorf, Germany, is responsible for the personal data you leave on this website. Huurbaken is a fictional company; this site uses test data only." },
-      { title: "What we collect", body: "The details you enter in the form: your name, email address, phone number, the address and type of your property, and your message. We don't use tracking cookies." },
+      { title: "What we collect", body: "The details you enter in the form: your name, email address, phone number, the address and type of your property, and your message. Your address and phone number are saved as soon as you finish the first step, so we can call you even if you don't complete the form. We don't use tracking cookies." },
       { title: "Why", body: "Only to contact you about selling your property, based on your consent (Article 6(1)(a) GDPR). We don't sell or share your details with anyone outside Huurbaken." },
       { title: "How long", body: "If we don't buy your property, we delete your details 12 months after your last contact with us. You can ask us to delete them sooner at any time." },
       { title: "Your rights", body: "You can ask to see, correct or delete your data, or withdraw your consent, by emailing privacy@huurbaken.example. You can also complain to the Dutch Autoriteit Persoonsgegevens or your German state data protection authority." },
@@ -244,14 +248,34 @@ const en = {
     ],
     cta: "Get my offer",
   },
+  compare: {
+    title: "Huurbaken or an estate agent?",
+    intro: "Selling a rented home through an agent works. It is slower, and your tenants feel it. Typical figures, side by side.",
+    us: "Huurbaken",
+    them: "Estate agent",
+    rows: [
+      { label: "Time to a signed sale", us: "Written offer in 10 working days, notary in 4 to 8 weeks", them: "Often 3 to 9 months for a tenanted home" },
+      { label: "Viewings", us: "One visit, announced to your tenants", them: "Repeated viewings in your tenants' homes" },
+      { label: "Your tenants", us: "Every contract stays; we tell them ourselves", them: "Many buyers want the home empty" },
+      { label: "Fees", us: "No commission, and we pay the notary", them: "Commission of 1 to 2% in the Netherlands, up to 3.57% in Germany" },
+      { label: "Price", us: "A fixed written price, no deductions later", them: "An asking price, renegotiated after the inspection" },
+      { label: "Repairs", us: "Bought as it is", them: "Fix it first, or accept a lower price" },
+      { label: "Certainty", us: "No financing condition: we buy with our own funds", them: "The sale can fall through on the buyer's mortgage" },
+    ],
+    note: "Typical ranges for tenanted homes in Germany and the Netherlands. Every sale is different.",
+  },
   regionsBlock: {
     title: "Where we buy",
-    intro: "Throughout the Netherlands and in the west of Germany.",
+    intro: "In Germany and throughout the Netherlands.",
     groups: [
-      { name: "Netherlands", towns: ["Amsterdam", "Rotterdam", "The Hague", "Utrecht", "Eindhoven", "Arnhem", "Nijmegen", "Maastricht"] },
       { name: "North Rhine-Westphalia", towns: ["Düsseldorf", "Cologne", "Duisburg", "Essen", "Krefeld", "Mönchengladbach", "Münster"] },
       { name: "Lower Saxony", towns: ["Osnabrück", "Oldenburg", "Lingen", "Nordhorn"] },
+      { name: "Netherlands", towns: ["Amsterdam", "Rotterdam", "The Hague", "Utrecht", "Eindhoven", "Arnhem", "Nijmegen", "Maastricht"] },
     ],
+    mapLabel: "Map of Germany and the Netherlands showing where Huurbaken buys",
+    legendBuy: "Where we buy",
+    legendHq: "Head office, Düsseldorf",
+    cities: "cities",
     fallback: "Don't see your town? Ask us anyway.",
   },
   closeBlock: {
@@ -267,7 +291,6 @@ const en = {
     decline: "Essential only",
   },
   footer: {
-    fictional: "Huurbaken is a fictional company. This website was built as a test assignment and uses test data only.",
     company: "Huurbaken GmbH",
     address: ["Teststraße 1", "40210 Düsseldorf", "Germany"],
     contactTitle: "Contact",

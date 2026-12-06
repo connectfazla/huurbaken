@@ -1,30 +1,62 @@
 import Image from "next/image";
+import * as motion from "motion/react-client";
 import Link from "next/link";
 import { href, type Locale } from "@/lib/i18n";
 import type { Dict } from "@/content";
-import { Arrow, Check, NoFee, Phone, Stamp, Users, Wrench } from "./Icons";
+import { map } from "@/lib/map-data";
+import { LogoMark } from "./Logo";
+import { Arrow, Check, Minus, NoFee, Phone, Stamp, Users, Wrench } from "./Icons";
 
-export function PageHead({ title, intro, photo }: { title: string; intro: string; photo?: string }) {
-  // With photo: title left, rounded photo right (Mobbin: PayPal). Without: text only (Fuser).
+// Inner pages open like the home page: a rounded photo banner under the floating nav,
+// glass pill, white headline with the warm gradient on the last word, intro with a rule.
+// (Mobbin: Airbnb Luxe, Sonder and Kinfolk inner-page photo headers.)
+const ease = [0.16, 1, 0.3, 1] as const;
+const rise = (i: number) => ({
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.9, ease, delay: 0.1 + i * 0.08 },
+  "data-motion": "",
+});
+
+export function PageHead({
+  title,
+  intro,
+  photo,
+  eyebrow,
+  caption,
+  compact = false,
+}: {
+  title: string;
+  intro: string;
+  photo: string;
+  eyebrow: string;
+  caption?: string;
+  compact?: boolean;
+}) {
+  const words = title.split(" ");
+  const last = words.pop();
   return (
-    <header className={`wrap page-head${photo ? " has-photo" : ""}`}>
-      <div>
-        <h1>{title}</h1>
-        <p className="page-intro">{intro}</p>
+    <header className={`page-banner${compact ? " is-compact" : ""}`}>
+      <div className="page-banner-photo" data-parallax>
+        <Image src={photo} alt="" fill priority sizes="100vw" />
       </div>
-      {photo && (
-        <div className="page-photo" data-parallax>
-          <Image src={photo} alt="" fill sizes="(max-width: 900px) 100vw, 560px" />
-        </div>
-      )}
+      <div className="wrap page-banner-inner">
+        <motion.p className="hero-eyebrow" {...rise(0)}>{eyebrow}</motion.p>
+        <motion.h1 {...rise(1)}>
+          {words.length > 0 && <>{words.join(" ")} </>}
+          <span className="steps-accent">{last}</span>
+        </motion.h1>
+        <motion.p className="page-banner-intro" {...rise(2)}>{intro}</motion.p>
+      </div>
+      {caption && <p className="page-banner-caption">{caption}</p>}
     </header>
   );
 }
 
-// Three or four big numbers in a quiet row (Mobbin: Legora, Circle). Sample data, labelled as such.
-export function Stats({ t }: { t: Dict }) {
+// Three or four big numbers in a quiet row (Mobbin: Legora, Circle).
+export function Stats({ t, showNote = true }: { t: Dict; showNote?: boolean }) {
   return (
-    <section className="wrap stats" aria-label={t.stats.note}>
+    <section className="wrap stats" aria-label={showNote ? t.stats.note : undefined}>
       <dl data-reveal-stagger>
         {t.stats.items.map((s) => (
           <div key={s.label}>
@@ -33,7 +65,7 @@ export function Stats({ t }: { t: Dict }) {
           </div>
         ))}
       </dl>
-      <p className="stats-note">{t.stats.note}</p>
+      {showNote && <p className="stats-note">{t.stats.note}</p>}
     </section>
   );
 }
@@ -70,30 +102,110 @@ export function Guarantees({ lang, t }: { lang: Locale; t: Dict }) {
 
 // Deep green rounded band with step cards (client ref 1), time label per step (Mobbin: Ramp),
 // CTA on the heading row (Hims).
-export function Steps({ lang, t, heading = true }: { lang: Locale; t: Dict; heading?: boolean }) {
+// Solid green section, text never sits on a photo. Left: a photo card pinned while the
+// timeline scrolls, swapping to the active step, with a glass counter on it (hero language).
+// Right: numbered timeline, a gradient rail fills as you go. (Mobbin: Samara "As easy as yes",
+// Dovetail hiring process.) ScrollFx drives it; without JS all steps show and photo 1 stays.
+const stepPhotos = [
+  "/photos/about-kaiserswerth.webp",
+  "/photos/process-call.webp",
+  "/photos/altbau-facade.webp",
+  "/photos/couple-papers.webp",
+  "/photos/process-offer.webp",
+];
+
+export function Steps({ lang, t }: { lang: Locale; t: Dict }) {
+  const words = t.how.title.split(" ");
+  const last = words.pop();
+  const steps = t.how.steps;
   return (
-    <section className="wrap" aria-labelledby={heading ? "steps-title" : undefined} aria-label={heading ? undefined : t.how.title}>
-      <div className="band" data-reveal>
-        {heading && (
-          <div className="band-head">
-            <div>
-              <h2 id="steps-title">{t.how.title}</h2>
-              <p>{t.how.intro}</p>
-            </div>
-            <Link href={href(lang, "offer")} className="btn btn-light">{t.nav.cta} <Arrow size={18} /></Link>
+    <section className="steps" data-steps aria-labelledby="steps-title">
+      <div className="wrap">
+        <header className="steps-head" data-reveal>
+          <div>
+            <p className="hero-eyebrow">{t.how.eyebrow}</p>
+            <h2 id="steps-title">
+              {words.join(" ")} <span className="steps-accent">{last}</span>
+            </h2>
           </div>
-        )}
-        <ol className="step-cards" data-reveal-stagger>
-          {t.how.steps.map((s, i) => (
-            <li key={s.title}>
-              <span className="step-when">{s.measure}</span>
-              <span className="step-n" aria-hidden="true">{i + 1}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
-            </li>
-          ))}
-        </ol>
+          <div>
+            <p className="steps-intro">{t.how.intro}</p>
+            <Link href={href(lang, "offer")} className="btn btn-accent">{t.nav.cta} <Arrow size={18} /></Link>
+          </div>
+        </header>
+
+        <div className="steps-body">
+          <div className="steps-media" aria-hidden="true">
+            {steps.map((s, i) => (
+              <Image
+                key={s.title}
+                src={stepPhotos[i % stepPhotos.length]}
+                alt=""
+                fill
+                sizes="(max-width: 960px) 100vw, 45vw"
+                className={i === 0 ? "is-on" : undefined}
+                data-step-photo={i}
+              />
+            ))}
+            <div className="steps-meter">
+              <span className="steps-count">
+                <b data-step-count>01</b> / {String(steps.length).padStart(2, "0")}
+              </span>
+              <span className="steps-label" data-step-label>{steps[0].label}</span>
+              <span className="steps-bar"><i data-step-bar /></span>
+            </div>
+          </div>
+
+          <ol className="steps-list">
+            {steps.map((s, i) => (
+              <li key={s.title} data-step={i} data-label={s.label}>
+                <span className="step-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <span className="step-when">{s.measure}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
+    </section>
+  );
+}
+
+// Us vs. the usual route, one highlighted column (Mobbin: Visitors vs Google Analytics,
+// Superpower vs annual physical). A real table; on phones each row stacks: label, then both answers.
+export function Compare({ lang, t }: { lang: Locale; t: Dict }) {
+  const c = t.compare;
+  return (
+    <section className="wrap compare" aria-labelledby="compare-title">
+      <div className="section-head compare-head" data-reveal>
+        <div>
+          <h2 id="compare-title">{c.title}</h2>
+          <p>{c.intro}</p>
+        </div>
+        <Link href={href(lang, "offer")} className="btn btn-accent">{t.guarantees.cta} <Arrow size={18} /></Link>
+      </div>
+      <table className="compare-table" data-reveal>
+        <thead>
+          <tr>
+            <td aria-hidden="true" />
+            <th scope="col" className="is-us"><LogoMark size={26} /> {c.us}</th>
+            <th scope="col">{c.them}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {c.rows.map((r) => (
+            <tr key={r.label}>
+              <th scope="row">{r.label}</th>
+              <td className="is-us"><Check size={18} className="cmp-yes" /> {r.us}</td>
+              <td><Minus size={18} className="cmp-no" /> {r.them}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p className="compare-note">{c.note}</p>
     </section>
   );
 }
@@ -137,22 +249,60 @@ export function Buy({ t, heading = true }: { t: Dict; heading?: boolean }) {
   );
 }
 
-// Headline left, town columns right, fallback line (Mobbin: Airbnb city list).
+// Dot map of the Netherlands and western Germany (generated, see src/lib/map-data.ts),
+// region rows with town pills beside it. Phone: heading, map, then the rows.
+const phoneLabels = new Set(["Amsterdam", "Rotterdam", "Utrecht", "Düsseldorf", "Köln", "Münster", "Osnabrück", "Oldenburg"]);
+const labelLeft = new Set(["Rotterdam", "Amsterdam", "Maastricht"]);
+
 export function Regions({ lang, t }: { lang: Locale; t: Dict }) {
   const r = t.regionsBlock;
   return (
     <section className="wrap regions" aria-labelledby="regions-title">
-      <div data-reveal>
+      <div className="regions-head" data-reveal>
         <h2 id="regions-title">{r.title}</h2>
         <p>{r.intro}</p>
       </div>
-      <div className="region-cols" data-reveal-stagger>
-        {r.groups.map((g) => (
-          <div key={g.name}>
-            <h3>{g.name}</h3>
-            <ul>{g.towns.map((x) => <li key={x}>{x}</li>)}</ul>
-          </div>
-        ))}
+
+      <figure className="map-card" data-reveal>
+        <svg viewBox={map.viewBox} role="img" aria-label={r.mapLabel} className="map">
+          <path d={map.muted} className="map-dots map-muted" />
+          <path d={map.nl} className="map-dots map-active" />
+          <path d={map.de} className="map-dots map-active" />
+          {map.cities.map((c) => {
+            const hq = c.name === "Düsseldorf";
+            const left = labelLeft.has(c.name);
+            return (
+              <g key={c.name} className={`map-city${hq ? " is-hq" : ""}${phoneLabels.has(c.name) ? " on-phone" : ""}`}>
+                {hq && <circle cx={c.x} cy={c.y} r="14" className="map-pulse" />}
+                <circle cx={c.x} cy={c.y} r={hq ? 7 : 4.5} className="map-pin" />
+                {c.label && (
+                  <text x={c.x + (left ? -10 : 10)} y={c.y + 5} textAnchor={left ? "end" : "start"} className="map-label">
+                    {c.name}
+                  </text>
+                )}
+              </g>
+            );
+          })}
+        </svg>
+        <figcaption className="map-legend">
+          <span><i className="lg-dot" aria-hidden="true" /> {r.legendBuy}</span>
+          <span><i className="lg-hq" aria-hidden="true" /> {r.legendHq}</span>
+        </figcaption>
+      </figure>
+
+      <div className="regions-list">
+        <ul data-reveal-stagger>
+          {r.groups.map((g) => (
+            <li key={g.name}>
+              <h3>
+                {g.name} <span>{g.towns.length} {r.cities}</span>
+              </h3>
+              <ul className="town-pills">
+                {g.towns.map((x) => <li key={x}>{x}</li>)}
+              </ul>
+            </li>
+          ))}
+        </ul>
         <p className="region-fallback">
           <Link href={href(lang, "offer")}>{r.fallback} <Arrow size={16} /></Link>
         </p>

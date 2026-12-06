@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { animate, motion } from "motion/react";
 import { href, type Locale } from "@/lib/i18n";
-import { occupancies, parseLead, propertyTypes, type LeadErrors } from "@/lib/lead";
+import { occupancies, parseLead, propertyTypes, step1Fields, type LeadErrors } from "@/lib/lead";
 import type { Dict } from "@/content";
 import { Arrow, Check, Shield } from "./Icons";
 
@@ -15,11 +15,13 @@ type Field = keyof LeadErrors;
 // One topic per step (Mobbin: Zillow selling funnel), "Step 2 of 4" + segmented bar (Calendly, Fresha),
 // side summary card from step 2 (GetYourGuide, Tripadvisor), success with next steps (Employment Hero).
 // All fields stay mounted (hidden steps use `hidden`), so one FormData holds the whole lead.
+// Step 1 also asks phone + consent and is saved right away (stage "partial"), so owners
+// who stop halfway can still be called back.
 const stepFields: Field[][] = [
-  ["country", "postcode", "houseNumber"],
+  [...step1Fields],
   ["propertyType", "units"],
   ["occupancy"],
-  ["name", "email", "phone", "consent"],
+  ["name", "email"],
 ];
 
 export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
@@ -40,6 +42,8 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
   const moved = useRef(false);
   const prevStep = useRef(0);
   const formRefSteps = useRef<(HTMLDivElement | null)[]>([]);
+  // One id per lead: the step-1 save and the final submit write the same row.
+  const leadId = useRef("");
 
   // Pick up what the hero form passed (?country=&postcode=&houseNumber=&propertyType=).
   // Runs once after hydration: the query string is not known while prerendering.
@@ -81,7 +85,8 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
     if (status === "failed") alertRef.current?.focus();
   }, [status]);
 
-  const data = () => ({ ...Object.fromEntries(new FormData(formRef.current!)), lang }) as Record<string, unknown>;
+  const data = () =>
+    ({ ...Object.fromEntries(new FormData(formRef.current!)), lang, id: leadId.current }) as Record<string, unknown>;
 
   function focusFirstError(errs: LeadErrors) {
     const first = Object.keys(errs)[0];
@@ -93,12 +98,21 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
   function next() {
     const d = data();
     const all = parseLead(d).errors;
+    // in on-screen order, so focus lands on the first marked field
     const errs = Object.fromEntries(
-      Object.entries(all).filter(([k]) => stepFields[step].includes(k as Field)),
+      stepFields[step].filter((k) => all[k]).map((k) => [k, all[k]]),
     ) as LeadErrors;
     setErrors(errs);
     if (Object.keys(errs).length) return focusFirstError(errs);
     if (step === 0) {
+      // Save step 1 now; the rest can fail or be abandoned without losing the call-back.
+      leadId.current ||= crypto.randomUUID();
+      fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...d, id: leadId.current, stage: "partial" }),
+        keepalive: true,
+      }).catch(() => {});
       const pc = String(d.postcode).toUpperCase().replace(/^(\d{4})\s*([A-Z]{2})$/, "$1 $2");
       setAddress(`${pc} ${d.houseNumber}${d.city ? `, ${d.city}` : ""}`);
     }
@@ -229,6 +243,22 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
             <span className="label">{f.city} <span className="opt">({f.optional})</span></span>
             <input name="city" autoComplete="address-level2" maxLength={80} />
           </label>
+          <label className="field">
+            <span className="label">{f.phone}</span>
+            <input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={country === "DE" ? "+49" : "+31"} {...err("phone")} aria-describedby={errors.phone ? "phone-error phone-hint" : "phone-hint"} />
+            <span id="phone-hint" className="hint">{f.phoneHint}</span>
+            {errEl("phone")}
+          </label>
+          {/* Honeypot: hidden from people, bots fill it in. */}
+          <label className="hp" aria-hidden="true">
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
+          </label>
+          <label className="check">
+            <input type="checkbox" name="consent" {...err("consent")} />
+            <span>{f.consent} <Link href={href(lang, "privacy")}>{f.consentLink}</Link>.</span>
+          </label>
+          {errEl("consent")}
         </div>
 
         {/* Step 2: property */}
@@ -286,21 +316,6 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
             <input name="email" type="email" autoComplete="email" maxLength={200} {...err("email")} />
             {errEl("email")}
           </label>
-          <label className="field">
-            <span className="label">{f.phone}</span>
-            <input name="phone" type="tel" autoComplete="tel" maxLength={40} placeholder={country === "DE" ? "+49" : "+31"} {...err("phone")} />
-            {errEl("phone")}
-          </label>
-          {/* Honeypot: hidden from people, bots fill it in. */}
-          <label className="hp" aria-hidden="true">
-            Website
-            <input name="website" tabIndex={-1} autoComplete="off" />
-          </label>
-          <label className="check">
-            <input type="checkbox" name="consent" {...err("consent")} />
-            <span>{f.consent} <Link href={href(lang, "privacy")}>{f.consentLink}</Link>.</span>
-          </label>
-          {errEl("consent")}
         </div>
 
         <div className="flow-actions">

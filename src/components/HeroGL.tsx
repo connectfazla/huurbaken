@@ -74,7 +74,7 @@ export function HeroGL({ src }: { src: string }) {
       const uniforms = {
         uTex: { value: null as Texture | null },
         uRes: { value: new THREE.Vector2(1, 1) },
-        uImg: { value: new THREE.Vector2(1200, 686) },
+        uImg: { value: new THREE.Vector2(2400, 1372) },
         uMouse: { value: new THREE.Vector2(0.5, 0.5) },
         uTime: { value: 0 },
         uScroll: { value: 0 },

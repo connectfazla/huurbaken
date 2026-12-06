@@ -5,10 +5,10 @@ const nl: Dict = {
     home: {
       title: "Huurbaken: verkoop uw verhuurde woning, de huurders blijven",
       description:
-        "Huurbaken koopt verhuurde woningen en appartementencomplexen rechtstreeks van de eigenaar, in Nederland en West-Duitsland. Uw huurders houden hun woning en hun contract.",
+        "Huurbaken koopt verhuurde woningen en appartementencomplexen rechtstreeks van de eigenaar, in Duitsland en Nederland. Uw huurders houden hun woning en hun contract.",
     },
     how: { title: "Werkwijze", description: "Van uw eerste bericht tot de notaris in vijf stappen. Wat wij van u nodig hebben en wat wij regelen." },
-    buy: { title: "Wat wij kopen", description: "Verhuurde huizen, appartementen, complete complexen en kleine portefeuilles in Nederland en West-Duitsland, in elke staat." },
+    buy: { title: "Wat wij kopen", description: "Verhuurde huizen, appartementen, complete complexen en kleine portefeuilles in Duitsland en Nederland, in elke staat." },
     about: { title: "Over Huurbaken", description: "Wie wij zijn, waar wij kopen en hoe wij omgaan met de huurders in de woningen die wij overnemen." },
     faq: { title: "Vragen", description: "Antwoorden voor eigenaren: huurders, huurprijs, kosten, doorlooptijd, erfenissen en wat er met uw gegevens gebeurt." },
     offer: { title: "Bod aanvragen", description: "Laat uw gegevens en het adres van uw verhuurde woning achter. Wij bellen u binnen twee werkdagen terug." },
@@ -27,7 +27,7 @@ const nl: Dict = {
     home: "Huurbaken home",
   },
   hero: {
-    eyebrow: "Directe koper in Nederland en West-Duitsland",
+    eyebrow: "Directe koper in Duitsland en Nederland",
     h1: "Verkoop uw verhuurde woning. Uw huurders blijven.",
     lead:
       "Wij kopen verhuurde woningen en complexen rechtstreeks van de eigenaar. Geen makelaar, geen bezichtigingen, en elk huurcontract blijft zoals het is.",
@@ -57,28 +57,29 @@ const nl: Dict = {
     refs: "Artikel 7:226 Burgerlijk Wetboek. § 566 Bürgerliches Gesetzbuch.",
   },
   how: {
+    eyebrow: "Van eerste bericht tot de notaris",
     title: "Werkwijze",
     intro:
       "Vijf stappen van uw eerste bericht tot de notaris. U bepaalt het tempo. Niets is bindend tot u de akte tekent.",
     steps: [
-      { title: "U laat uw gegevens achter", body: "Het adres, het soort woning en hoe het verhuurd is. Twee minuten is genoeg; documenten zijn nog niet nodig.", measure: "2 minuten" },
-      { title: "Wij bellen u", body: "Een aankoper uit ons team belt om uw situatie te horen: waarom u wilt verkopen, wanneer, en wat u belangrijk vindt voor uw huurders.", measure: "binnen 2 werkdagen" },
-      { title: "Wij bekijken de papieren en het pand", body: "Huurlijst, huurcontracten en recente stukken over energie en onderhoud. Wij komen één keer kijken, op een moment dat met uw huurders is afgesproken en schriftelijk aangekondigd.", measure: "1 bezoek" },
-      { title: "U krijgt een schriftelijk bod", body: "Een vaste prijs, met uitleg hoe wij daarop uitkomen. Geen voorwaarden over vertrekkende huurders en geen verrassende kortingen achteraf.", measure: "binnen 10 werkdagen" },
-      { title: "De notaris draagt het pand over", body: "U kiest de datum. De notaris regelt de akte en de betaling. Wij schrijven uw huurders zelf aan, in hun eigen taal, zodat zij weten wie ze kunnen bellen.", measure: "datum naar keuze" },
+      { label: "Woning", title: "U laat uw gegevens achter", body: "Het adres, het soort woning en hoe het verhuurd is. Twee minuten is genoeg; documenten zijn nog niet nodig.", measure: "2 minuten" },
+      { label: "Gesprek", title: "Wij bellen u", body: "Een aankoper uit ons team belt om uw situatie te horen: waarom u wilt verkopen, wanneer, en wat u belangrijk vindt voor uw huurders.", measure: "binnen 2 werkdagen" },
+      { label: "Bezoek", title: "Wij bekijken de papieren en het pand", body: "Huurlijst, huurcontracten en recente stukken over energie en onderhoud. Wij komen één keer kijken, op een moment dat met uw huurders is afgesproken en schriftelijk aangekondigd.", measure: "1 bezoek" },
+      { label: "Bod", title: "U krijgt een schriftelijk bod", body: "Een vaste prijs, met uitleg hoe wij daarop uitkomen. Geen voorwaarden over vertrekkende huurders en geen verrassende kortingen achteraf.", measure: "binnen 10 werkdagen" },
+      { label: "Notaris", title: "De notaris draagt het pand over", body: "U kiest de datum. De notaris regelt de akte en de betaling. Wij schrijven uw huurders zelf aan, in hun eigen taal, zodat zij weten wie ze kunnen bellen.", measure: "datum naar keuze" },
     ],
   },
   buy: {
     title: "Wat wij kopen",
     intro:
-      "Verhuurd woonvastgoed in Nederland en West-Duitsland. Bewoond, deels leeg of toe aan onderhoud: wij kopen het zoals het is.",
+      "Verhuurd woonvastgoed in Duitsland en Nederland. Bewoond, deels leeg of toe aan onderhoud: wij kopen het zoals het is.",
     types: [
       { name: "Eengezinswoningen", note: "tussenwoning, twee-onder-een-kap, vrijstaand" },
       { name: "Appartementen", note: "ook in een VvE of Duitse WEG" },
       { name: "Appartementencomplexen", note: "van 3 tot 60 woningen" },
       { name: "Gemengde panden", note: "woningen boven een winkel of kantoor" },
       { name: "Kleine portefeuilles", note: "meerdere adressen in één verkoop" },
-      { name: "Geërfde woningen", note: "met zittende huurders, ook als erfgenamen het niet eens zijn over het moment" },
+      { name: "Geërfde woningen", note: "ook als de erfgenamen het oneens zijn" },
     ],
     regionsTitle: "Waar wij kopen",
     regions: [
@@ -117,8 +118,10 @@ const nl: Dict = {
   },
   about: {
     title: "Over Huurbaken",
+    dusseldorf: "Düsseldorf, Duitsland",
+    utrecht: "Utrecht, Nederland",
     intro:
-      "Huurbaken koopt verhuurde woningen en houdt ze verhuurd. Wij zijn een Duits bedrijf uit Düsseldorf, met een team dat in het Nederlands, Duits en Engels werkt, aan beide kanten van de grens.",
+      "Vanuit Düsseldorf kopen wij verhuurde woningen in Duitsland en Nederland. Als wij een woning overnemen, blijven de huurders er wonen met hetzelfde huurcontract.",
     sections: [
       {
         title: "Waarom deze naam",
@@ -137,8 +140,8 @@ const nl: Dict = {
     facts: [
       { label: "Naam", value: "Huurbaken GmbH (fictief)" },
       { label: "Hoofdkantoor", value: "Düsseldorf, Duitsland" },
-      { label: "Talen", value: "Nederlands, Duits, Engels" },
-      { label: "Koopt in", value: "Nederland, Noordrijn-Westfalen, Nedersaksen" },
+      { label: "Talen", value: "Duits, Nederlands, Engels" },
+      { label: "Koopt in", value: "Duitsland (Noordrijn-Westfalen en Nedersaksen) en Nederland" },
     ],
   },
   offer: {
@@ -167,6 +170,7 @@ const nl: Dict = {
       name: "Uw naam",
       email: "E-mailadres",
       phone: "Telefoonnummer",
+      phoneHint: "Zodat wij u kunnen bellen over deze woning, ook als u halverwege stopt.",
       message: "Is er iets dat wij moeten weten?",
       messageHint: "Bijvoorbeeld waarom u wilt verkopen, of wanneer.",
       consent: "Huurbaken mag contact met mij opnemen over deze woning. Ik heb de",
@@ -212,7 +216,7 @@ const nl: Dict = {
     updated: "Laatst bijgewerkt op 6 december 2026",
     sections: [
       { title: "Wie wij zijn", body: "Huurbaken GmbH in Düsseldorf, Duitsland, is verantwoordelijk voor de persoonsgegevens die u op deze website achterlaat. Huurbaken is een fictief bedrijf; deze site gebruikt alleen testgegevens." },
-      { title: "Wat wij verzamelen", body: "De gegevens die u in het formulier invult: uw naam, e-mailadres, telefoonnummer, het adres en soort woning, en uw bericht. Wij gebruiken geen trackingcookies." },
+      { title: "Wat wij verzamelen", body: "De gegevens die u in het formulier invult: uw naam, e-mailadres, telefoonnummer, het adres en soort woning, en uw bericht. Uw adres en telefoonnummer worden bewaard zodra u de eerste stap afrondt, zodat wij u kunnen bellen ook als u het formulier niet afmaakt. Wij gebruiken geen trackingcookies." },
       { title: "Waarom", body: "Alleen om contact met u op te nemen over de verkoop van uw woning, op basis van uw toestemming (artikel 6 lid 1 sub a AVG). Wij verkopen of delen uw gegevens met niemand buiten Huurbaken." },
       { title: "Hoe lang", body: "Kopen wij uw woning niet, dan verwijderen wij uw gegevens 12 maanden na uw laatste contact met ons. U kunt ons altijd vragen ze eerder te verwijderen." },
       { title: "Uw rechten", body: "U kunt uw gegevens inzien, laten corrigeren of verwijderen, of uw toestemming intrekken door te mailen naar privacy@huurbaken.example. U kunt ook een klacht indienen bij de Autoriteit Persoonsgegevens of de Duitse toezichthouder van uw deelstaat." },
@@ -246,14 +250,34 @@ const nl: Dict = {
     ],
     cta: "Ontvang mijn bod",
   },
+  compare: {
+    title: "Huurbaken of een makelaar?",
+    intro: "Een verhuurde woning verkopen via een makelaar kan. Het duurt alleen langer, en uw huurders merken het. Gangbare cijfers naast elkaar.",
+    us: "Huurbaken",
+    them: "Makelaar",
+    rows: [
+      { label: "Tijd tot een getekende verkoop", us: "Schriftelijk bod binnen 10 werkdagen, notaris na 4 tot 8 weken", them: "Vaak 3 tot 9 maanden voor een verhuurde woning" },
+      { label: "Bezichtigingen", us: "Eén bezoek, aangekondigd aan uw huurders", them: "Steeds weer bezichtigingen in de woning van uw huurders" },
+      { label: "Uw huurders", us: "Elk contract blijft; wij informeren ze zelf", them: "Veel kopers willen de woning leeg" },
+      { label: "Kosten", us: "Geen courtage, en wij betalen de notaris", them: "Courtage van 1 tot 2% in Nederland, tot 3,57% in Duitsland" },
+      { label: "Prijs", us: "Een vaste schriftelijke prijs, geen kortingen achteraf", them: "Een vraagprijs, opnieuw onderhandeld na de keuring" },
+      { label: "Onderhoud", us: "Gekocht zoals het is", them: "Eerst opknappen, of een lagere prijs accepteren" },
+      { label: "Zekerheid", us: "Geen financieringsvoorbehoud: wij kopen met eigen middelen", them: "De verkoop kan afketsen op de hypotheek van de koper" },
+    ],
+    note: "Gangbare bandbreedtes voor verhuurde woningen in Duitsland en Nederland. Elke verkoop is anders.",
+  },
   regionsBlock: {
     title: "Waar wij kopen",
-    intro: "In heel Nederland en in het westen van Duitsland.",
+    intro: "In Duitsland en in heel Nederland.",
     groups: [
-      { name: "Nederland", towns: ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Arnhem", "Nijmegen", "Maastricht"] },
       { name: "Noordrijn-Westfalen", towns: ["Düsseldorf", "Keulen", "Duisburg", "Essen", "Krefeld", "Mönchengladbach", "Münster"] },
       { name: "Nedersaksen", towns: ["Osnabrück", "Oldenburg", "Lingen", "Nordhorn"] },
+      { name: "Nederland", towns: ["Amsterdam", "Rotterdam", "Den Haag", "Utrecht", "Eindhoven", "Arnhem", "Nijmegen", "Maastricht"] },
     ],
+    mapLabel: "Kaart van Duitsland en Nederland met de gebieden waar Huurbaken koopt",
+    legendBuy: "Waar wij kopen",
+    legendHq: "Hoofdkantoor, Düsseldorf",
+    cities: "steden",
     fallback: "Staat uw plaats er niet bij? Vraag het ons gewoon.",
   },
   closeBlock: {
@@ -269,7 +293,6 @@ const nl: Dict = {
     decline: "Alleen noodzakelijk",
   },
   footer: {
-    fictional: "Huurbaken is een fictief bedrijf. Deze website is gemaakt als testopdracht en gebruikt alleen testgegevens.",
     company: "Huurbaken GmbH",
     address: ["Teststraße 1", "40210 Düsseldorf", "Duitsland"],
     contactTitle: "Contact",

@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import { getDict, type Dict } from "@/content";
 import { isLocale, keyFromSlug, locales, pages, type Locale, type PageKey } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { Buy, Close, Faq, Guarantees, PageHead, Regions, Stats, Steps } from "@/components/Sections";
+import { Buy, Close, Compare, Faq, Guarantees, PageHead, Regions, Stats } from "@/components/Sections";
 import { LeadForm } from "@/components/LeadForm";
 import { ScrollFx } from "@/components/ScrollFx";
 
@@ -44,16 +44,16 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
     case "how":
       return (
         <>
-          <PageHead title={t.how.title} intro={t.how.intro} photo="/photos/couple-papers.webp" />
-          <Steps lang={lang} t={t} heading={false} />
+          <PageHead eyebrow={t.hero.eyebrow} title={t.how.title} intro={t.how.intro} photo="/photos/couple-papers.webp" />
           <Guarantees lang={lang} t={t} />
+          <Compare lang={lang} t={t} />
           <Close lang={lang} t={t} />
         </>
       );
     case "buy":
       return (
         <>
-          <PageHead title={t.buy.title} intro={t.buy.intro} photo="/photos/altbau-facade.webp" />
+          <PageHead eyebrow={t.hero.eyebrow} title={t.buy.title} intro={t.buy.intro} photo="/photos/gabled-row.webp" />
           <Buy t={t} heading={false} />
           <Regions lang={lang} t={t} />
           <Close lang={lang} t={t} />
@@ -62,9 +62,15 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
     case "about":
       return (
         <>
-          <PageHead title={t.about.title} intro={t.about.intro} photo="/photos/canal-colour.webp" />
+          <PageHead
+            eyebrow={t.hero.eyebrow}
+            title={t.about.title}
+            intro={t.about.intro}
+            photo="/photos/about-kaiserswerth.webp"
+            caption={t.about.dusseldorf}
+          />
           <div className="wrap about">
-            <div className="prose">
+            <div className="about-story" data-reveal-stagger>
               {t.about.sections.map((s) => (
                 <section key={s.title}>
                   <h2>{s.title}</h2>
@@ -72,7 +78,7 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
                 </section>
               ))}
             </div>
-            <aside className="facts-card" aria-labelledby="facts-title">
+            <aside className="about-details" aria-labelledby="facts-title" data-reveal>
               <h2 id="facts-title">{t.about.factsTitle}</h2>
               <dl>
                 {t.about.facts.map((f) => (
@@ -84,14 +90,20 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
               </dl>
             </aside>
           </div>
-          <Stats t={t} />
+          <Stats t={t} showNote={false} />
           <Close lang={lang} t={t} />
         </>
       );
     case "faq":
       return (
         <>
-          <PageHead title={t.faq.title} intro={t.faq.intro} />
+          <PageHead
+            eyebrow={t.hero.eyebrow}
+            title={t.faq.title}
+            intro={t.faq.intro}
+            photo="/photos/about-oudegracht.webp"
+            caption={t.about.utrecht}
+          />
           <Faq t={t} lang={lang} />
           <Close lang={lang} t={t} />
         </>
@@ -99,7 +111,7 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
     case "offer":
       return (
         <>
-          <PageHead title={t.offer.title} intro={t.offer.intro} />
+          <PageHead eyebrow={t.hero.eyebrow} title={t.offer.title} intro={t.offer.intro} photo="/photos/process-offer.webp" compact />
           <div className="wrap offer">
             <LeadForm lang={lang} t={t} />
           </div>
@@ -108,15 +120,23 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
     case "privacy":
       return (
         <>
-          <PageHead title={t.privacy.title} intro={t.privacy.updated} />
-          <div className="wrap prose privacy">
-            {t.privacy.sections.map((s) => (
-              <section key={s.title}>
-                <h2>{s.title}</h2>
-                <p>{s.body}</p>
-              </section>
-            ))}
-          </div>
+          <PageHead
+            eyebrow={t.privacy.updated}
+            title={t.privacy.title}
+            intro={t.meta.privacy.description}
+            photo="/photos/privacy-file.webp"
+            compact
+          />
+          <article className="wrap privacy">
+            <div className="privacy-sections">
+              {t.privacy.sections.map((s) => (
+                <section key={s.title}>
+                  <h2>{s.title}</h2>
+                  <p>{s.body}</p>
+                </section>
+              ))}
+            </div>
+          </article>
         </>
       );
     default:

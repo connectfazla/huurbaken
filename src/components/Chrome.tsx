@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { href, type Locale, type PageKey } from "@/lib/i18n";
 import type { Dict } from "@/content";
@@ -56,7 +57,6 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
   );
 }
 
-// Link columns plus a disclaimer block (Mobbin: Mercury) and a contact button (Samara).
 export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
   const f = t.footer;
   return (
@@ -64,7 +64,7 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-brand">
-            <Logo label={t.nav.home} />
+            <Image src="/brand/huurbaken-logo-reversed.svg" alt="Huurbaken" width={222} height={40} />
             <address>
               {f.company}
               {f.address.map((l) => (
@@ -72,8 +72,8 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
               ))}
             </address>
           </div>
-          <div>
-            <h2 className="footer-h">{f.pagesTitle}</h2>
+          <nav aria-labelledby="footer-pages">
+            <h2 className="footer-h" id="footer-pages">{f.pagesTitle}</h2>
             <ul className="footer-links">
               {(["how", "buy", "about", "faq", "offer", "privacy"] as const).map((k) => (
                 <li key={k}>
@@ -81,20 +81,20 @@ export function Footer({ lang, t }: { lang: Locale; t: Dict }) {
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
+          </nav>
+          <div className="footer-contact">
             <h2 className="footer-h">{f.contactTitle}</h2>
-            <p className="footer-contact">
-              <a href={`tel:${f.phone.replace(/\s/g, "")}`}>{f.phone}</a>
-              <br />
-              <a href={`mailto:${f.email}`}>{f.email}</a>
-            </p>
-            <a className="btn btn-dark" href={`tel:${f.phone.replace(/\s/g, "")}`}>
-              <Phone size={18} /> {t.closeBlock.call}
+            <a className="footer-phone" href={`tel:${f.phone.replace(/\s/g, "")}`}>
+              <Phone size={20} />
+              {f.phone}
             </a>
+            <a className="footer-email" href={`mailto:${f.email}`}>{f.email}</a>
           </div>
         </div>
-        <p className="footer-note">{f.fictional}</p>
+        <div className="footer-bottom">
+          <span>© 2026 {f.company}</span>
+          <Link href={href(lang, "privacy")}>{t.privacy.title}</Link>
+        </div>
       </div>
     </footer>
   );

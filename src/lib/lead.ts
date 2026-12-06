@@ -20,6 +20,14 @@ export type Lead = {
   lang: "nl" | "en";
 };
 
+// Step 1 of the offer form. It is saved on its own as soon as it is complete, so the
+// team can call owners who stop halfway (they gave consent in that step).
+export const step1Fields = ["country", "postcode", "houseNumber", "phone", "consent"] as const;
+export type PartialLead = Pick<Lead, (typeof step1Fields)[number] | "city" | "lang">;
+
+export const isLeadId = (v: unknown): v is string =>
+  typeof v === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(v);
+
 export type LeadErrors = Partial<Record<keyof Lead, "required" | "invalid">>;
 
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -64,6 +72,27 @@ export function parseLead(input: Record<string, unknown>): { lead?: Lead; errors
     lead: {
       name, email, phone, country: country!, postcode, houseNumber, city,
       propertyType: propertyType!, units, occupancy: occupancy!, message, consent, lang,
+    },
+  };
+}
+
+export function parsePartialLead(input: Record<string, unknown>): { lead?: PartialLead; errors: LeadErrors } {
+  const all = parseLead(input).errors;
+  const errors = Object.fromEntries(
+    Object.entries(all).filter(([k]) => (step1Fields as readonly string[]).includes(k)),
+  ) as LeadErrors;
+  if (Object.keys(errors).length) return { errors };
+  const country = input.country as PartialLead["country"];
+  return {
+    errors,
+    lead: {
+      country,
+      postcode: str(input.postcode, 10).toUpperCase(),
+      houseNumber: str(input.houseNumber, 12),
+      city: str(input.city, 80),
+      phone: str(input.phone, 40),
+      consent: true,
+      lang: input.lang === "en" ? "en" : "nl",
     },
   };
 }

@@ -49,10 +49,11 @@ All text meets WCAG 2.2 AA contrast.
 
 ### Fonts
 
-- **Jost** (Google Fonts, OFL), weight 500: headings, numbers, the wordmark. A geometric sans in the Futura tradition, which came out of Germany in the 1920s.
+- **Inter** (Google Fonts, OFL) is used for headings.
+- **Jost** (Google Fonts, OFL) is used for display numbers and the wordmark. A geometric sans in the Futura tradition, which came out of Germany in the 1920s.
 - **Hanken Grotesk** (Google Fonts, OFL): body text and form fields.
 
-Both are self-hosted at build time through `next/font`.
+All three are self-hosted at build time through `next/font`.
 
 ## Pages
 

@@ -12,9 +12,14 @@ All photos are from Unsplash under the Unsplash License (free for commercial use
 | altbau-facade.webp | https://unsplash.com/photos/ornate-old-building-facade-with-many-windows-against-blue-sky-RccZdb0lp6c |
 | doorbell.webp | https://images.unsplash.com/photo-1775678179509-7f2e4ca08cd9 |
 | couple-papers.webp | https://unsplash.com/photos/elderly-couple-reviewing-documents-at-home-hnRs_icKhCI |
+| about-kaiserswerth.webp | Kaiserswerth, Düsseldorf, by [Julia Taubitz on Unsplash](https://unsplash.com/photos/narrow-cobblestone-street-with-colorful-buildings-under-cloudy-sky-65zDWhTNA4w) |
+| about-oudegracht.webp | Oudegracht, Utrecht, by [Martin Woortman on Unsplash](https://unsplash.com/photos/brown-concrete-building-near-river-during-daytime-WAWXvWKd4uo) |
+| process-offer.webp | [Annika Wischnewsky on Unsplash](https://unsplash.com/photos/couple-signing-document-at-desk-wNxbeoNUg_4) |
+| process-call.webp | [Lynn Van den Broeck on Unsplash](https://unsplash.com/photos/a-woman-sitting-in-front-of-a-computer-talking-on-a-cell-phone-wIrTa_D3uNU) |
 
 Other images:
 
 | File | Source |
 | --- | --- |
 | hero-twilight.webp | Supplied by the site owner for the home hero ("Twilight Modern House") |
+| privacy-file.webp | Original 3D illustration of a locked property file, rendered for Huurbaken’s privacy page |

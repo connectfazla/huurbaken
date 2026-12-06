@@ -58,6 +58,36 @@ export function ScrollFx() {
         );
       });
 
+      // "How it works": the step crossing the middle of the screen is active. It lights up,
+      // swaps the pinned photo, and moves the counter and progress bar.
+      gsap.utils.toArray<HTMLElement>("[data-steps]").forEach((sec) => {
+        const items = gsap.utils.toArray<HTMLElement>("[data-step]", sec);
+        const photos = gsap.utils.toArray<HTMLElement>("[data-step-photo]", sec);
+        const count = sec.querySelector<HTMLElement>("[data-step-count]");
+        const bar = sec.querySelector<HTMLElement>("[data-step-bar]");
+        const label = sec.querySelector<HTMLElement>("[data-step-label]");
+        const list = sec.querySelector<HTMLElement>(".steps-list");
+        const set = (i: number) => {
+          items.forEach((el, j) => el.classList.toggle("is-active", j === i));
+          photos.forEach((el, j) => el.classList.toggle("is-on", j === i));
+          if (count) count.textContent = String(i + 1).padStart(2, "0");
+          if (bar) bar.style.transform = `scaleX(${(i + 1) / items.length})`;
+          if (label) label.textContent = items[i].dataset.label ?? "";
+          // rail fill reaches the active number
+          if (list) list.style.setProperty("--p", String(items.length > 1 ? i / (items.length - 1) : 1));
+        };
+        sec.classList.add("is-live");
+        set(0);
+        items.forEach((el, i) =>
+          ScrollTrigger.create({
+            trigger: el,
+            start: "top 62%",
+            end: "bottom 62%",
+            onToggle: (st) => st.isActive && set(i),
+          }),
+        );
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
         // "1,900+" / "1.900+" / "640+" / "2 days": animate the digits, keep the rest.
         // Keep the real value on the element: effects can run twice (dev, route changes),
@@ -84,6 +114,9 @@ export function ScrollFx() {
 
       // matchMedia cleanup: put the real numbers back.
       return () => {
+        document.querySelectorAll("[data-steps]").forEach((sec) => sec.classList.remove("is-live"));
+        document.querySelectorAll("[data-step-bar]").forEach((el) => ((el as HTMLElement).style.transform = ""));
+        document.querySelectorAll<HTMLElement>("[data-steps] .steps-list").forEach((el) => el.style.removeProperty("--p"));
         gsap.utils.toArray<HTMLElement>("[data-count]").forEach((el) => {
           if (el.dataset.final) el.textContent = el.dataset.final;
         });

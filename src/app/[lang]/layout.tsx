@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
-import { Hanken_Grotesk, Jost } from "next/font/google";
+import { Hanken_Grotesk, Inter, Jost } from "next/font/google";
 import { isLocale, locales } from "@/lib/i18n";
 import { getDict } from "@/content";
 import { Footer, Header } from "@/components/Chrome";
@@ -8,6 +8,7 @@ import { MotionProvider } from "@/components/MotionProvider";
 import { CookieNotice } from "@/components/CookieNotice";
 import "../globals.css";
 
+const inter = Inter({ subsets: ["latin", "latin-ext"], variable: "--font-heading", display: "swap" });
 const jost = Jost({ subsets: ["latin", "latin-ext"], variable: "--font-display", display: "swap" });
 const hanken = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], variable: "--font-body", display: "swap" });
 
@@ -33,7 +34,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   if (!isLocale(lang)) notFound();
   const t = getDict(lang);
   return (
-    <html lang={lang} className={`${jost.variable} ${hanken.variable}`}>
+    <html lang={lang} className={`${inter.variable} ${jost.variable} ${hanken.variable}`}>
       <body>
         {/* Motion renders entrance elements hidden until JS runs; without JS, show them. */}
         <noscript>
