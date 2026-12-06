@@ -7,7 +7,7 @@ import { animate, motion } from "motion/react";
 import { href, type Locale } from "@/lib/i18n";
 import { occupancies, parseLead, propertyTypes, step1Fields, type LeadErrors } from "@/lib/lead";
 import type { Dict } from "@/content";
-import { Arrow, Check, Shield } from "./Icons";
+import { Arrow, Check, Phone, Shield } from "./Icons";
 
 type Status = "idle" | "sending" | "sent" | "failed";
 type Field = keyof LeadErrors;
@@ -191,7 +191,12 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
             <li key={s}><span aria-hidden="true">{i + 1}</span>{s}</li>
           ))}
         </ol>
-        <Link href={href(lang, "home")} className="btn btn-dark">{fl.home}</Link>
+        <div className="done-actions">
+          <Link href={href(lang, "home")} className="btn btn-dark">{fl.home}</Link>
+          <a className="done-call" href={`tel:${t.footer.phone.replace(/\s/g, "")}`}>
+            <Phone size={18} /> {fl.callTitle} {t.footer.phone}
+          </a>
+        </div>
       </motion.div>
     );
   }
@@ -199,14 +204,18 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
   const multi = type === "building" || type === "portfolio";
 
   return (
-    <div className={`flow${step > 0 ? " has-summary" : ""}`}>
+    <div className="flow">
       <form ref={formRef} className="flow-card" onSubmit={onSubmit} noValidate>
         <div className="progress">
           <p className="progress-text">
             {fl.step} {step + 1} {fl.of} 4 · <strong>{fl.labels[step]}</strong>
           </p>
           <ol className="progress-bar" aria-hidden="true">
-            {fl.labels.map((l, i) => <li key={l} className={i <= step ? "on" : undefined} />)}
+            {fl.labels.map((l, i) => (
+              <li key={l} className={i < step ? "done" : i === step ? "on" : undefined}>
+                <span>{l}</span>
+              </li>
+            ))}
           </ol>
         </div>
 
@@ -329,27 +338,42 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
         <p className="flow-privacy"><Shield size={16} /> {fl.privacy}</p>
       </form>
 
-      {step > 0 && (
-        <motion.aside
-          className="flow-summary"
-          aria-label={fl.summaryTitle}
-          initial={{ opacity: 0, x: 24 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="summary-photo">
-            <Image src="/photos/gabled-row.webp" alt="" fill sizes="320px" />
+      {/* Side panel from step 1 on, so the layout never jumps (Mobbin: Opendoor, Zillow seller flow). */}
+      <motion.aside
+        className="flow-side"
+        aria-label={fl.summaryTitle}
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+      >
+        <div className="side-photo">
+          <Image src="/photos/gabled-row.webp" alt="" fill sizes="(max-width: 960px) 100vw, 360px" />
+          <div className="side-address">
+            <span>{fl.summaryTitle}</span>
+            <strong className={address ? undefined : "is-pending"}>{address || fl.addressPending}</strong>
+            {type && <em>{f.propertyTypes[type as keyof typeof f.propertyTypes]}</em>}
           </div>
-          <div className="summary-body">
-            <h2>{fl.summaryTitle}</h2>
-            <p className="summary-address">{address}</p>
-            {type && <p className="summary-type">{f.propertyTypes[type as keyof typeof f.propertyTypes]}</p>}
-            <ul>
-              {fl.ticks.map((x) => <li key={x}><Check size={18} /> {x}</li>)}
-            </ul>
-          </div>
-        </motion.aside>
-      )}
+        </div>
+        <div className="side-body">
+          <h2>{fl.nextTitle}</h2>
+          <ol className="side-steps">
+            {fl.nextSteps.map((x, i) => (
+              <li key={x}><span aria-hidden="true">{i + 1}</span>{x}</li>
+            ))}
+          </ol>
+          <ul className="side-ticks">
+            {fl.ticks.map((x) => <li key={x}><Check size={18} /> {x}</li>)}
+          </ul>
+          <a className="side-call" href={`tel:${t.footer.phone.replace(/\s/g, "")}`}>
+            <span className="side-call-icon" aria-hidden="true"><Phone size={18} /></span>
+            <span>
+              <small>{fl.callTitle}</small>
+              <b>{t.footer.phone}</b>
+              <small>{fl.callHours}</small>
+            </span>
+          </a>
+        </div>
+      </motion.aside>
     </div>
   );
 }

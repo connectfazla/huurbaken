@@ -55,9 +55,11 @@ export async function POST(req: Request) {
 
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // Demo mode: no database configured. Input is still validated above; nothing is stored,
+  // and the visitor gets the normal thank-you. Logs carry no personal data.
   if (!url || !key) {
-    console.error("leads: SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY not set");
-    return Response.json({ ok: false }, { status: 503 });
+    console.info("leads: demo mode, not stored", { stage: row.stage, country: row.country, postcode: row.postcode });
+    return Response.json({ ok: true, demo: true }, { status: 200 });
   }
 
   // ponytail: anyone holding a lead's random id could overwrite that row; ids only live in the browser tab that made them.

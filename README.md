@@ -72,9 +72,11 @@ All three are self-hosted at build time through `next/font`.
 ## How leads work
 
 1. The form bar on the home page hero asks for country, postcode and house number and opens the full form with those filled in. It's a plain GET form, so it works without JavaScript.
-2. The offer form asks one topic per step (address, property, rental, contact) with a progress bar and a summary card. Each step validates before moving on, and the server checks everything again with the same function (`src/lib/lead.ts`), including Dutch (`1234 AB`) and German (`40210`) postcode formats.
-3. `POST /api/leads` inserts the lead into the Supabase `leads` table with the service role key. Row level security is on with no policies, so the table can't be read or written from the browser.
-4. A hidden honeypot field drops most bots without a captcha.
+2. The offer form asks one topic per step (address and phone, property, rental, name and email) with a progress bar and a side panel. Each step validates before moving on, and the server checks everything again with the same function (`src/lib/lead.ts`), including Dutch (`1234 AB`) and German (`40210`) postcode formats.
+3. Step 1 (address, phone, consent) is saved right away as a `partial` lead, so the team can call owners who stop halfway. The final submit completes the same row (`stage = complete`).
+4. `POST /api/leads` upserts the lead into the Supabase `leads` table with the service role key. Row level security is on with no policies, so the table can't be read or written from the browser.
+5. **Demo mode:** without the Supabase variables, the API still validates the input and the visitor sees the normal thank-you, but nothing is stored. The live demo runs this way.
+6. A hidden honeypot field drops most bots without a captcha.
 
 ## Run locally
 
