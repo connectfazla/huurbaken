@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="public/brand/huurbaken-logo-reversed.svg">
+    <img src="public/brand/huurbaken-logo.svg" alt="Huurbaken" width="300">
+  </picture>
+</p>
+
 # Huurbaken
 
 A bilingual (Dutch / English) lead-generation website for Huurbaken, a fictional Düsseldorf company that buys rented homes and apartment buildings directly from their owners in Germany and the Netherlands. The tenants stay.
@@ -111,13 +118,16 @@ All three are self-hosted at build time through `next/font`.
 
 ### Logo files
 
-| File | Use |
-| --- | --- |
-| [`huurbaken-logo.svg`](public/brand/huurbaken-logo.svg) | Full logo on light backgrounds |
-| [`huurbaken-logo-reversed.svg`](public/brand/huurbaken-logo-reversed.svg) | Full logo on dark backgrounds |
-| [`huurbaken-mark.svg`](public/brand/huurbaken-mark.svg) | Mark only, also the SVG favicon |
-| [`huurbaken-mark-512.png`](public/brand/huurbaken-mark-512.png) | Mark as PNG, 512 px |
-| [`favicon.ico`](public/brand/favicon.ico) | Favicon, 16 to 256 px |
+| Preview | File | Use |
+| --- | --- | --- |
+| <img src="public/brand/huurbaken-logo.svg" alt="" width="160"> | [`huurbaken-logo.svg`](public/brand/huurbaken-logo.svg) | Full logo on light backgrounds |
+| <img src="public/brand/huurbaken-logo-reversed.svg" alt="" width="160"> | [`huurbaken-logo-reversed.svg`](public/brand/huurbaken-logo-reversed.svg) | Full logo on dark backgrounds |
+| <img src="public/brand/huurbaken-mark.svg" alt="" width="48"> | [`huurbaken-mark.svg`](public/brand/huurbaken-mark.svg) | Icon (mark only); also the SVG favicon, [`src/app/icon.svg`](src/app/icon.svg) |
+| <img src="public/brand/huurbaken-mark-512.png" alt="" width="48"> | [`huurbaken-mark-512.png`](public/brand/huurbaken-mark-512.png) | Icon as PNG, 512 px |
+| <img src="public/brand/favicon.ico" alt="" width="32"> | [`favicon.ico`](public/brand/favicon.ico) | Favicon, 16 to 256 px ([`src/app/favicon.ico`](src/app/favicon.ico)) |
+| <img src="src/app/apple-icon.png" alt="" width="48"> | [`apple-icon.png`](src/app/apple-icon.png) | iOS home screen icon, 180 px |
+
+All of them can also be downloaded from the brand sheet at [/en/bi](https://huurbaken-two.vercel.app/en/bi).
 
 ## Decisions
 

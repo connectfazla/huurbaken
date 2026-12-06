@@ -101,18 +101,23 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/bi">) {
             <Image src="/brand/huurbaken-logo-reversed.svg" alt="Huurbaken logo, reversed" width={266} height={48} />
             <span>{c.tiles[1]} · SVG</span>
           </a>
-          <a href="/brand/huurbaken-mark.svg" download className="bi-tile is-mint">
+          {/* two formats each, so the tile is a div with a download link per format */}
+          <div className="bi-tile is-mint">
             <LogoMark size={96} />
-            <span>{c.tiles[2]} · SVG</span>
-          </a>
-          <a href="/brand/favicon.ico" download className="bi-tile">
+            <span>
+              {c.tiles[2]} · <a href="/brand/huurbaken-mark.svg" download>SVG</a> · <a href="/brand/huurbaken-mark-512.png" download>PNG</a>
+            </span>
+          </div>
+          <div className="bi-tile">
             <span className="bi-favs" aria-hidden="true">
               <LogoMark size={48} />
               <LogoMark size={32} />
               <LogoMark size={16} />
             </span>
-            <span>{c.tiles[3]} · ICO</span>
-          </a>
+            <span>
+              {c.tiles[3]} · <a href="/brand/huurbaken-mark.svg" download="favicon.svg">SVG</a> · <a href="/brand/favicon.ico" download>ICO</a>
+            </span>
+          </div>
         </div>
       </section>
 

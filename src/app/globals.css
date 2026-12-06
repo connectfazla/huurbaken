@@ -718,6 +718,7 @@ main > :last-child { margin-bottom: var(--space); }
 .bi-tile img { width: min(100%, 266px); height: auto; }
 .bi-tile.is-green { background: var(--green); border-color: var(--green); color: var(--green-tint); }
 .bi-tile.is-mint { background: var(--mint); border-color: var(--mint); }
+.bi-tile a { color: var(--green); font-weight: 600; text-underline-offset: 3px; }
 .bi-favs { display: flex; align-items: end; gap: 1rem; }
 
 .bi-swatches { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem; }
