@@ -4,6 +4,7 @@ import { href, type Locale, type PageKey } from "@/lib/i18n";
 import type { Dict } from "@/content";
 import { Logo } from "./Logo";
 import { LangSwitch } from "./LangSwitch";
+import { MenuCloser } from "./MenuCloser";
 import { Arrow, Close, Menu, Phone } from "./Icons";
 
 const navKeys = ["how", "buy", "about", "faq"] as const satisfies readonly PageKey[];
@@ -53,6 +54,7 @@ export function Header({ lang, t }: { lang: Locale; t: Dict }) {
         </nav>
         <Link href={href(lang, "offer")} className="btn btn-accent btn-block">{t.nav.cta}</Link>
       </div>
+      <MenuCloser />
     </header>
   );
 }
