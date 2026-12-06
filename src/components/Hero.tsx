@@ -27,7 +27,7 @@ export function Hero({ lang, t }: { lang: Locale; t: Dict }) {
       <div className="hero-photo">
         <Image
           src="/photos/hero-twilight.webp"
-          alt=""
+          alt={t.photos["hero-twilight"]}
           fill
           priority
           sizes="100vw"

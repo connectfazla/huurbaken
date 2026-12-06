@@ -18,10 +18,15 @@ const rise = (i: number) => ({
   "data-motion": "",
 });
 
+// SEO alt text for a photo path, from the dictionary ("/photos/canal-row.webp" -> t.photos["canal-row"]).
+export const photoAlt = (t: Dict, src: string) =>
+  t.photos[src.replace(/^.*\/|\.webp$/g, "") as keyof Dict["photos"]] ?? "";
+
 export function PageHead({
   title,
   intro,
   photo,
+  alt,
   eyebrow,
   caption,
   compact = false,
@@ -29,6 +34,7 @@ export function PageHead({
   title: string;
   intro: string;
   photo: string;
+  alt: string;
   eyebrow: string;
   caption?: string;
   compact?: boolean;
@@ -38,7 +44,7 @@ export function PageHead({
   return (
     <header className={`page-banner${compact ? " is-compact" : ""}`}>
       <div className="page-banner-photo" data-parallax>
-        <Image src={photo} alt="" fill priority sizes="100vw" />
+        <Image src={photo} alt={alt} fill priority sizes="100vw" />
       </div>
       <div className="wrap page-banner-inner">
         <motion.p className="hero-eyebrow" {...rise(0)}>{eyebrow}</motion.p>
@@ -140,7 +146,7 @@ export function Steps({ lang, t }: { lang: Locale; t: Dict }) {
               <Image
                 key={s.title}
                 src={stepPhotos[i % stepPhotos.length]}
-                alt=""
+                alt={photoAlt(t, stepPhotos[i % stepPhotos.length])}
                 fill
                 sizes="(max-width: 960px) 100vw, 45vw"
                 className={i === 0 ? "is-on" : undefined}
@@ -234,7 +240,7 @@ export function Buy({ t, heading = true }: { t: Dict; heading?: boolean }) {
         {b.types.map((p, i) => (
           <li key={p.name}>
             <div className="type-photo" data-parallax>
-              <Image src={typePhotos[i]} alt="" fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px" />
+              <Image src={typePhotos[i]} alt={photoAlt(t, typePhotos[i])} fill sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 380px" />
             </div>
             <h3>{p.name}</h3>
             <p>{p.note}</p>
@@ -316,7 +322,7 @@ export function Who({ t }: { t: Dict }) {
   return (
     <section className="wrap who" aria-labelledby="who-title">
       <div className="who-photo" data-parallax data-reveal>
-        <Image src="/photos/couple-papers.webp" alt="" fill sizes="(max-width: 900px) 100vw, 600px" />
+        <Image src="/photos/couple-papers.webp" alt={t.photos["couple-papers"]} fill sizes="(max-width: 900px) 100vw, 600px" />
       </div>
       <div>
         <h2 id="who-title">{t.who.title}</h2>
@@ -372,7 +378,7 @@ export function Close({ lang, t }: { lang: Locale; t: Dict }) {
     <section className="wrap" aria-labelledby="close-title">
       <div className="close" data-reveal>
         <div className="close-photo" data-parallax>
-          <Image src="/photos/canal-row.webp" alt="" fill sizes="(max-width: 900px) 100vw, 600px" />
+          <Image src="/photos/canal-row.webp" alt={t.photos["canal-row"]} fill sizes="(max-width: 900px) 100vw, 600px" />
         </div>
         <div className="close-copy">
           <h2 id="close-title">{t.close.title}</h2>

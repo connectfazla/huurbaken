@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { isLocale, locales, type Locale } from "@/lib/i18n";
+import { getDict } from "@/content";
 import { LogoMark } from "@/components/Logo";
 import { ScrollFx } from "@/components/ScrollFx";
 
@@ -172,7 +173,7 @@ export default async function BrandPage({ params }: PageProps<"/[lang]/bi">) {
       <section className="wrap bi-sec" aria-labelledby="bi-use">
         <h2 id="bi-use" className="bi-h">{c.inUse}</h2>
         <div className="bi-use" data-reveal>
-          <Image src="/photos/hero-twilight.webp" alt="" fill sizes="(max-width: 960px) 100vw, 1200px" />
+          <Image src="/photos/hero-twilight.webp" alt={getDict(lang).photos["hero-twilight"]} fill sizes="(max-width: 960px) 100vw, 1200px" />
           <div className="bi-use-inner">
             <p className="hero-eyebrow">{c.pill}</p>
             <p className="bi-use-h">

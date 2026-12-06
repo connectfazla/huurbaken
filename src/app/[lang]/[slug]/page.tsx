@@ -2,8 +2,9 @@ import { notFound } from "next/navigation";
 import { getDict, type Dict } from "@/content";
 import { isLocale, keyFromSlug, locales, pages, type Locale, type PageKey } from "@/lib/i18n";
 import { pageMeta } from "@/lib/meta";
-import { Buy, Close, Compare, Faq, Guarantees, PageHead, Regions, Stats } from "@/components/Sections";
+import { Buy, Close, Compare, Faq, Guarantees, PageHead, photoAlt, Regions, Stats } from "@/components/Sections";
 import { LeadForm } from "@/components/LeadForm";
+import { JsonLd, faqSchema } from "@/components/JsonLd";
 import { ScrollFx } from "@/components/ScrollFx";
 
 // Every slug is prerendered; the page body depends on which one, so no shared App Shell.
@@ -44,7 +45,7 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
     case "how":
       return (
         <>
-          <PageHead eyebrow={t.hero.eyebrow} title={t.how.title} intro={t.how.intro} photo="/photos/couple-papers.webp" />
+          <PageHead eyebrow={t.hero.eyebrow} title={t.how.title} intro={t.how.intro} photo="/photos/couple-papers.webp" alt={photoAlt(t, "/photos/couple-papers.webp")} />
           <Guarantees lang={lang} t={t} />
           <Compare lang={lang} t={t} />
           <Close lang={lang} t={t} />
@@ -53,7 +54,7 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
     case "buy":
       return (
         <>
-          <PageHead eyebrow={t.hero.eyebrow} title={t.buy.title} intro={t.buy.intro} photo="/photos/gabled-row.webp" />
+          <PageHead eyebrow={t.hero.eyebrow} title={t.buy.title} intro={t.buy.intro} photo="/photos/gabled-row.webp" alt={photoAlt(t, "/photos/gabled-row.webp")} />
           <Buy t={t} heading={false} />
           <Regions lang={lang} t={t} />
           <Close lang={lang} t={t} />
@@ -66,7 +67,7 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
             eyebrow={t.hero.eyebrow}
             title={t.about.title}
             intro={t.about.intro}
-            photo="/photos/about-kaiserswerth.webp"
+            photo="/photos/about-kaiserswerth.webp" alt={photoAlt(t, "/photos/about-kaiserswerth.webp")}
             caption={t.about.dusseldorf}
           />
           <div className="wrap about">
@@ -101,17 +102,18 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
             eyebrow={t.hero.eyebrow}
             title={t.faq.title}
             intro={t.faq.intro}
-            photo="/photos/about-oudegracht.webp"
+            photo="/photos/about-oudegracht.webp" alt={photoAlt(t, "/photos/about-oudegracht.webp")}
             caption={t.about.utrecht}
           />
           <Faq t={t} lang={lang} />
           <Close lang={lang} t={t} />
+          <JsonLd data={faqSchema(t)} />
         </>
       );
     case "offer":
       return (
         <>
-          <PageHead eyebrow={t.hero.eyebrow} title={t.offer.title} intro={t.offer.intro} photo="/photos/process-offer.webp" compact />
+          <PageHead eyebrow={t.hero.eyebrow} title={t.offer.title} intro={t.offer.intro} photo="/photos/process-offer.webp" alt={photoAlt(t, "/photos/process-offer.webp")} compact />
           <div className="wrap offer">
             <LeadForm lang={lang} t={t} />
           </div>
@@ -124,7 +126,7 @@ function Body({ lang, pageKey: key, t }: { lang: Locale; pageKey: PageKey; t: Di
             eyebrow={t.privacy.updated}
             title={t.privacy.title}
             intro={t.meta.privacy.description}
-            photo="/photos/privacy-file.webp"
+            photo="/photos/privacy-file.webp" alt={photoAlt(t, "/photos/privacy-file.webp")}
             compact
           />
           <article className="wrap privacy">

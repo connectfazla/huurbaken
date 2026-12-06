@@ -1,104 +1,145 @@
 # Huurbaken
 
-Website for Huurbaken, a fictional German company that buys rented homes and apartment buildings directly from their owners, with the tenants staying in place. The site has one job: get property owners to leave their details so Huurbaken can call them.
+A bilingual (Dutch / English) lead-generation website for Huurbaken, a fictional Düsseldorf company that buys rented homes and apartment buildings directly from their owners in Germany and the Netherlands. The tenants stay.
 
-Built for the Marstark 24-hour build challenge. All company details are test data.
+Built in 24 hours for the Marstark build challenge. All company details, figures and contact data are test data.
 
-- Live: _added at deploy_
-- Languages: Dutch (default) and English, switchable on every page; the switch keeps you on the same page
-- Stack: Next.js 16 (App Router), TypeScript, Tailwind CSS 4 + plain CSS, Supabase (Postgres) for leads, hosted on Vercel
+**Live site:** [huurbaken-two.vercel.app](https://huurbaken-two.vercel.app) · **Brand sheet:** [/en/bi](https://huurbaken-two.vercel.app/en/bi)
+
+![Huurbaken home page](docs/home.jpg)
+
+## The brief, in one sentence
+
+Get owners of rented property to leave their address and phone number so Huurbaken can call them. Every page is built around that one action.
+
+## Highlights
+
+- **Photo-led hero with WebGL.** A three.js shader adds mouse parallax, a soft ripple and a scroll zoom to the hero photo. It only runs on desktop with a fine pointer and motion allowed; everyone else gets the plain, fast image.
+- **Four-step offer form with early capture.** Step 1 asks for address, phone and consent and is saved right away as a `partial` lead, so the team can call owners who stop halfway. The final step completes the same record.
+- **Same validation on both sides.** One function in `src/lib/lead.ts` checks the form in the browser and again in the API, including Dutch (`1234 AB`) and German (`40210`) postcodes.
+- **Real bilingual routing.** Localized URLs per language (`/nl/werkwijze` ↔ `/en/how-it-works`), a language switch that keeps you on the same page, and `/` redirecting by browser language.
+- **Scroll motion with restraint.** GSAP ScrollTrigger for reveals, parallax, counters and the pinned "How it works" timeline; Motion for entrance animations. Everything respects `prefers-reduced-motion` and the content is fully visible without JavaScript.
+- **SEO built in.** Canonical and `hreflang` tags on every page, `sitemap.xml` with language alternates, `robots.txt`, schema.org JSON-LD (Organization, WebSite, FAQPage) and descriptive alt text on every photo in both languages.
+- **Accessible by default.** WCAG 2.2 AA contrast, native form controls, visible focus, a skip link, `details` for the FAQ and the Popover API for the mobile menu.
+
+![Offer form with progress and side panel](docs/offer.jpg)
+
+## Tech stack
+
+| Area | Choice |
+| --- | --- |
+| Framework | Next.js 16 (App Router, React 19, server components) |
+| Language | TypeScript |
+| Styling | Tailwind CSS 4 plus hand-written CSS with design tokens |
+| Motion | GSAP + ScrollTrigger, Motion, three.js (hero shader) |
+| Data | Supabase (Postgres) via its REST API, server-side only |
+| Hosting | Vercel |
+
+No UI kit, form library or i18n library: the site needed none of them.
+
+## Project structure
+
+```
+src/
+  app/
+    [lang]/              Home, inner pages ([slug]) and brand sheet (bi), per language
+    api/leads/route.ts   Lead endpoint: validate, then upsert into Supabase
+    sitemap.ts           sitemap.xml with hreflang alternates
+    robots.ts            robots.txt
+  components/            Header/footer, hero, sections, offer form, motion, JSON-LD
+  content/               Typed dictionaries: en.ts, nl.ts (nl is checked against en)
+  lib/                   i18n slug map, lead validation (+ test), page metadata, map data
+  proxy.ts               Redirects / to /nl or /en by browser language
+supabase/schema.sql      Leads table, row level security on
+public/brand/            Logo files
+public/photos/           Photos (WebP) and credits
+```
+
+## Pages
+
+| Dutch | English | |
+| --- | --- | --- |
+| `/nl` | `/en` | Home |
+| `/nl/werkwijze` | `/en/how-it-works` | Process, guarantees, Huurbaken vs. an estate agent |
+| `/nl/wat-wij-kopen` | `/en/what-we-buy` | Property types and regions |
+| `/nl/over-ons` | `/en/about` | Company story and facts |
+| `/nl/vragen` | `/en/faq` | Questions for owners |
+| `/nl/aanbieden` | `/en/get-an-offer` | The offer form |
+| `/nl/privacy` | `/en/privacy` | Privacy statement |
+| `/nl/bi` | `/en/bi` | Brand sheet (not indexed) |
+
+## How leads work
+
+1. The hero form on the home page asks for country, postcode and house number, then opens the full offer form with those filled in. It is a plain GET form, so it works without JavaScript.
+2. The offer form asks one topic per step: address and phone, property, rental, name and email. Each step validates before moving on.
+3. After step 1 the browser sends a `partial` lead with a generated id. The final submit sends the same id with `stage: complete`, and the API upserts, so one owner is always one row.
+4. `POST /api/leads` validates again on the server and writes with the Supabase service role key. Row level security is on with no policies, so the table can't be read or written from the browser.
+5. A hidden honeypot field filters out most bots without a captcha.
+
+**Demo mode.** Without Supabase variables the API still validates every request and the visitor sees the normal thank-you screen, but nothing is stored. The live demo runs this way.
 
 ## Brand
 
-### Idea
+**Idea.** Calm and photo-led. Owners selling a rented home are mostly 45+ and want to see buildings like their own, not abstract graphics. The site is built around real Dutch and German streets, rounded photo cards, one deep green band and plenty of white space.
 
-Calm and photo-led. Owners selling a rented home are mostly 45+ and want to see the kind of building they own, not abstract graphics. So the site is built around real Dutch and German streets: a full-width photo hero with the address form on top of it, rounded photo cards for the property types, and one deep green band for the process. White space does the rest.
+**Name.** *Huur* is Dutch for rent; a *baken* is a beacon, the fixed mark a ship steers by. The logo is a gable (the rented building) holding a lit bell button (the beacon).
 
-The name: *huur* is Dutch for rent, and a *baken* is a beacon, the fixed mark a ship steers by. The logo is a gable (the rented building) holding a lit bell button (the beacon): the doorbell is how every buyer, tenant and owner first reaches a rented home.
-
-Layout patterns were taken from real products on Mobbin (Zillow, Klook, Calendly, GetYourGuide, Superpower and others); the references are in `.impeccable/research/`.
-
-### Logo files
-
-| File | Use |
-| --- | --- |
-| [`public/brand/huurbaken-logo.svg`](public/brand/huurbaken-logo.svg) | Full logo, on light backgrounds (wordmark outlined, no font needed) |
-| [`public/brand/huurbaken-logo-reversed.svg`](public/brand/huurbaken-logo-reversed.svg) | Full logo, on dark backgrounds |
-| [`public/brand/huurbaken-mark.svg`](public/brand/huurbaken-mark.svg) | Mark only, also the SVG favicon (`src/app/icon.svg`) |
-| [`public/brand/favicon.ico`](public/brand/favicon.ico) | Favicon, 16/32/48/256 px (`src/app/favicon.ico`) |
-| [`public/brand/huurbaken-mark-512.png`](public/brand/huurbaken-mark-512.png) | Mark as PNG, 512 px |
-| `src/app/apple-icon.png` | iOS home screen icon, 180 px |
+Layout patterns were researched on Mobbin (Zillow, Klook, Calendly, GetYourGuide and others); notes are in `.impeccable/research/`.
 
 ### Colours
 
 | Name | Hex | Role |
 | --- | --- | --- |
-| White | `#FFFFFF` | Page background, cards |
-| Paper | `#F4F6F3` | Fields, FAQ rows, footer, quiet surfaces |
-| Line | `#DFE5E0` | Borders and dividers |
+| Canal green | `#173A2E` | Brand colour: logo, process band, dark buttons |
+| Brick orange | `#B8531A` | Reserved for the one action, "Get an offer" (4.9:1 with white) |
+| Bell amber | `#E0892B` | Only the light in the logo |
 | Ink | `#14201B` | Text |
 | Muted | `#56615B` | Secondary text (6.4:1 on white) |
-| Canal green | `#173A2E` | Brand colour: logo, process band, dark buttons, selected states |
-| Green tint | `#B9D3C6` | Text on green (7.8:1) |
-| Mint | `#E7EEE9` | Icon wells, selected tiles, logo ring |
-| Brick orange | `#B8531A` | Reserved for the one action (get an offer). White text on it is 4.9:1 |
-| Bell amber | `#E0892B` | Only the light in the logo |
-| Error red | `#B3261E` | Form errors |
+| Mint | `#E7EEE9` | Icon wells, selected states |
+| Paper | `#F4F6F3` | Fields and quiet surfaces |
+| Line | `#DFE5E0` | Borders and dividers |
 
-All text meets WCAG 2.2 AA contrast.
+### Typography
 
-### Fonts
-
-- **Inter** (Google Fonts, OFL) is used for headings.
-- **Jost** (Google Fonts, OFL) is used for display numbers and the wordmark. A geometric sans in the Futura tradition, which came out of Germany in the 1920s.
-- **Hanken Grotesk** (Google Fonts, OFL): body text and form fields.
+| Font | Use |
+| --- | --- |
+| Inter | Headings |
+| Jost | Numbers and the wordmark (a geometric sans in the Futura tradition, born in 1920s Germany) |
+| Hanken Grotesk | Body text and form fields |
 
 All three are self-hosted at build time through `next/font`.
 
-## Pages
+### Logo files
 
-| NL | EN |
+| File | Use |
 | --- | --- |
-| `/nl` | `/en` |
-| `/nl/werkwijze` | `/en/how-it-works` |
-| `/nl/wat-wij-kopen` | `/en/what-we-buy` |
-| `/nl/over-ons` | `/en/about` |
-| `/nl/vragen` | `/en/faq` |
-| `/nl/aanbieden` (lead form) | `/en/get-an-offer` (lead form) |
-| `/nl/privacy` | `/en/privacy` |
+| [`huurbaken-logo.svg`](public/brand/huurbaken-logo.svg) | Full logo on light backgrounds |
+| [`huurbaken-logo-reversed.svg`](public/brand/huurbaken-logo-reversed.svg) | Full logo on dark backgrounds |
+| [`huurbaken-mark.svg`](public/brand/huurbaken-mark.svg) | Mark only, also the SVG favicon |
+| [`huurbaken-mark-512.png`](public/brand/huurbaken-mark-512.png) | Mark as PNG, 512 px |
+| [`favicon.ico`](public/brand/favicon.ico) | Favicon, 16 to 256 px |
 
-`/` redirects to `/nl` or `/en` based on the browser's language (German browsers get English). Every page sets `hreflang` alternates and a canonical URL.
+## Decisions
 
-## How leads work
-
-1. The form bar on the home page hero asks for country, postcode and house number and opens the full form with those filled in. It's a plain GET form, so it works without JavaScript.
-2. The offer form asks one topic per step (address and phone, property, rental, name and email) with a progress bar and a side panel. Each step validates before moving on, and the server checks everything again with the same function (`src/lib/lead.ts`), including Dutch (`1234 AB`) and German (`40210`) postcode formats.
-3. Step 1 (address, phone, consent) is saved right away as a `partial` lead, so the team can call owners who stop halfway. The final submit completes the same row (`stage = complete`).
-4. `POST /api/leads` upserts the lead into the Supabase `leads` table with the service role key. Row level security is on with no policies, so the table can't be read or written from the browser.
-5. **Demo mode:** without the Supabase variables, the API still validates the input and the visitor sees the normal thank-you, but nothing is stored. The live demo runs this way.
-6. A hidden honeypot field drops most bots without a captcha.
+- **German company, Dutch site.** The brief calls Huurbaken German but asks for Dutch and English. The site resolves this as a Düsseldorf company buying across Germany and the Netherlands, with Germany listed first.
+- **Honest proof.** The company is fictional, so the stats are marked as sample figures and there are no fake reviews. The real trust argument is the law: *koop breekt geen huur* (art. 7:226 BW) and *Kauf bricht nicht Miete* (§ 566 BGB).
+- **Calling over email.** Phone is required in step 1 because the next step is always a call, and it lets the team follow up on half-finished forms. Consent is asked at the same moment.
+- **Fewer dependencies.** Two typed dictionaries instead of an i18n library; native radios, `details` and the Popover API instead of a component kit.
+- **Photos.** Free Unsplash photos converted to WebP; credits in [`public/photos/CREDITS.md`](public/photos/CREDITS.md).
 
 ## Run locally
 
 ```bash
 npm install
-cp .env.example .env.local   # fill in the Supabase values
+cp .env.example .env.local   # optional: add Supabase values to store leads
 npm run dev
 npm test                     # lead validation checks
 ```
 
-Create the table once by running [`supabase/schema.sql`](supabase/schema.sql) in the Supabase SQL editor.
+To store leads, run [`supabase/schema.sql`](supabase/schema.sql) once in the Supabase SQL editor and set:
 
 | Variable | |
 | --- | --- |
 | `SUPABASE_URL` | Project URL |
-| `SUPABASE_SERVICE_ROLE_KEY` | Service role key, server only |
-| `NEXT_PUBLIC_SITE_URL` | Public URL, used for canonical and hreflang links |
-
-## Decisions
-
-- **German company, Dutch site.** The brief calls Huurbaken German but asks for Dutch and English. The site resolves it as a Düsseldorf company buying in the Netherlands and the Dutch/German border states (North Rhine-Westphalia, Lower Saxony).
-- **Proof marked as test data.** The company is fictional. The stats row uses sample figures and says so right under it. There are no fake testimonials or reviews. The real trust argument is the law: *koop breekt geen huur* (art. 7:226 BW) and *Kauf bricht nicht Miete* (§ 566 BGB).
-- **Photos.** Free Unsplash photos, converted to WebP; credits in [`public/photos/CREDITS.md`](public/photos/CREDITS.md).
-- **No i18n library.** Two typed dictionaries (`src/content/nl.ts` is checked against the English type, so a missing key fails the build) and a slug map in `src/lib/i18n.ts`.
-- **No form or UI libraries.** Native radios, `details` for the FAQ, the Popover API for the mobile menu.
+| `SUPABASE_SERVICE_ROLE_KEY` | Service role key (server only) |
+| `NEXT_PUBLIC_SITE_URL` | Public URL for canonical, sitemap and JSON-LD links (defaults to the Vercel production domain) |

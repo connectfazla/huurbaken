@@ -347,7 +347,7 @@ export function LeadForm({ lang, t }: { lang: Locale; t: Dict }) {
         transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
       >
         <div className="side-photo">
-          <Image src="/photos/gabled-row.webp" alt="" fill sizes="(max-width: 960px) 100vw, 360px" />
+          <Image src="/photos/gabled-row.webp" alt={t.photos["gabled-row"]} fill sizes="(max-width: 960px) 100vw, 360px" />
           <div className="side-address">
             <span>{fl.summaryTitle}</span>
             <strong className={address ? undefined : "is-pending"}>{address || fl.addressPending}</strong>
